@@ -75,6 +75,12 @@ Tiny examples:
 ## Summary
 2-4 sentences. Did the revision help, hurt, or mix both?
 
+## Review comments
+One numbered item per reviewer comment from the REVIEW COMMENTS section.
+Use the commenter's ## heading as the name.
+1. **Commenter:** ... **Comment:** short quote. **Status:** fixed | partially implemented | ignored | made worse. **Where:** change number or section, or "not found".
+Do not write "No review comments provided" if any reviewer heading was included.
+
 ## Changes
 ### Change 1 — keep
 - **Where:** chapter / sentence from WHERE AFTER
@@ -113,24 +119,13 @@ Which changes to revert, and why.
 """
 
 
-def diffs_for_prompt(pair: RevisionPair) -> str:
-    rows = changed_only(align_sentences(pair.before, pair.after))
-    if not rows:
-        return "(no sentence-level changes)"
-    blocks = []
-    for i, row in enumerate(rows, start=1):
-        blocks.append(
-            f"[{i} {row.tag} ratio={row.ratio}]\n"
-            f"BEFORE: {row.before or '(none)'}\n"
-            f"AFTER:  {row.after or '(none)'}"
-        )
-    return "\n\n".join(blocks)
-
-
-def build_prompt(pair: RevisionPair, template: str | None = None) -> str:
+def build_prompt(pair: RevisionPair, template: str, comments: str | None = None) -> str:
     template_block = template.strip() if template else "(no template provided)"
+    comment_block = comments.strip() if comments else "(no review comments)"
     return (
         f"{SYSTEM_PROMPT}\n"
+        f"REVIEW COMMENTS on the BEFORE version. Each ## heading is a reviewer.\n"
+        f"{comment_block or '(none)'}\n\n"
         f"Document id: {pair.doc_id}\n"
         f"IteraTeR intent (weak hint): {pair.iterater_intent}\n\n"
         f"TEMPLATE:\n{template_block}\n\n"
@@ -141,7 +136,7 @@ def build_prompt(pair: RevisionPair, template: str | None = None) -> str:
         f"- edit = neither version is acceptable; a third wording is required.\n"
         f"If **Before vs after** says Before is better, the heading is revert, not keep.\n"
         f"If it says After is better or equivalent, the heading is keep, not edit.\n"
-        f"edit is not for leftover polish on a better AFTER.\n\n"
+        f"edit is not for leftover polish on a better AFTER.\n"
         f"CHANGED SENTENCES:\n{diffs_for_prompt(pair)}\n"
     )
 
@@ -183,7 +178,7 @@ def call_model(prompt: str) -> str:
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
     out = model.generate(
         **inputs,
-        max_new_tokens=1000,
+        max_new_tokens=2000,
         do_sample=False,
     )
     new_tokens = out[0, inputs["input_ids"].shape[1] :]
@@ -228,6 +223,6 @@ def diffs_for_prompt(pair: RevisionPair) -> str:
     return "\n\n".join(blocks)
 
 
-def review_pair(pair: RevisionPair, template: str | None = None) -> str:
-    prompt = build_prompt(pair, template=template)
+def review_pair(pair: RevisionPair, template: str, comments: str | None = None) -> str:
+    prompt = build_prompt(pair, template=template, comments=comments)
     return call_model(prompt)
