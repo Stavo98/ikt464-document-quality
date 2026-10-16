@@ -1,0 +1,42 @@
+wrote hypothesis_test/runs/20261016_083525/nasa_comments/Nasa standard - REV B_d1.md
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<04:58,  1.13it/s]Loading weights:   1%|          | 2/339 [00:02<06:09,  1.10s/it]Loading weights:   1%|          | 4/339 [00:02<02:32,  2.20it/s]Loading weights:   1%|▏         | 5/339 [00:02<02:01,  2.75it/s]Loading weights:   2%|▏         | 6/339 [00:02<01:43,  3.21it/s]Loading weights:   4%|▎         | 12/339 [00:02<00:33,  9.87it/s]Loading weights:   5%|▍         | 16/339 [00:02<00:23, 13.66it/s]Loading weights:   6%|▌         | 19/339 [00:03<00:28, 11.22it/s]Loading weights:   7%|▋         | 25/339 [00:03<00:18, 16.73it/s]Loading weights:   8%|▊         | 28/339 [00:04<00:29, 10.67it/s]Loading weights:  11%|█         | 37/339 [00:04<00:15, 18.98it/s]Loading weights:  12%|█▏        | 41/339 [00:04<00:17, 17.03it/s]Loading weights:  13%|█▎        | 44/339 [00:04<00:19, 15.34it/s]Loading weights:  15%|█▍        | 50/339 [00:04<00:13, 21.13it/s]Loading weights:  16%|█▌        | 54/339 [00:05<00:18, 15.16it/s]Loading weights:  18%|█▊        | 61/339 [00:05<00:13, 20.32it/s]Loading weights:  19%|█▉        | 65/339 [00:05<00:15, 18.23it/s]Loading weights:  20%|██        | 68/339 [00:05<00:15, 17.06it/s]Loading weights:  22%|██▏       | 76/339 [00:06<00:11, 22.92it/s]Loading weights:  23%|██▎       | 79/339 [00:06<00:17, 15.25it/s]Loading weights:  25%|██▌       | 85/339 [00:06<00:12, 20.71it/s]Loading weights:  26%|██▋       | 89/339 [00:07<00:16, 14.98it/s]Loading weights:  28%|██▊       | 96/339 [00:07<00:11, 21.28it/s]Loading weights:  29%|██▉       | 100/339 [00:07<00:10, 21.74it/s]Loading weights:  31%|███       | 104/339 [00:07<00:13, 17.33it/s]Loading weights:  33%|███▎      | 111/339 [00:08<00:12, 18.88it/s]Loading weights:  34%|███▎      | 114/339 [00:08<00:12, 17.52it/s]Loading weights:  35%|███▌      | 120/339 [00:08<00:14, 15.41it/s]Loading weights:  37%|███▋      | 126/339 [00:09<00:11, 18.17it/s]Loading weights:  40%|███▉      | 134/339 [00:09<00:08, 25.39it/s]Loading weights:  41%|████      | 138/339 [00:09<00:11, 17.95it/s]Loading weights:  42%|████▏     | 144/339 [00:09<00:08, 22.70it/s]Loading weights:  44%|████▎     | 148/339 [00:09<00:08, 23.38it/s]Loading weights:  45%|████▍     | 152/339 [00:10<00:10, 18.58it/s]Loading weights:  46%|████▋     | 157/339 [00:10<00:08, 22.42it/s]Loading weights:  47%|████▋     | 161/339 [00:10<00:09, 18.56it/s]Loading weights:  48%|████▊     | 164/339 [00:10<00:09, 17.95it/s]Loading weights:  50%|████▉     | 169/339 [00:11<00:07, 22.78it/s]Loading weights:  51%|█████     | 172/339 [00:11<00:07, 21.87it/s]Loading weights:  52%|█████▏    | 175/339 [00:11<00:11, 14.79it/s]Loading weights:  53%|█████▎    | 181/339 [00:11<00:08, 19.12it/s]Loading weights:  55%|█████▍    | 185/339 [00:11<00:07, 19.98it/s]Loading weights:  55%|█████▌    | 188/339 [00:12<00:08, 17.57it/s]Loading weights:  56%|█████▋    | 191/339 [00:12<00:09, 15.67it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/coder/ikt464/qa-agent/src/run_pdf.py", line 99, in <module>
+    main()
+  File "/home/coder/ikt464/qa-agent/src/run_pdf.py", line 83, in main
+    review = review_pair(pair, template=args.template or None, comments=comments, images=images)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/src/judge.py", line 273, in review_pair
+    raw = call_model(prompt, system=system)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/src/judge.py", line 229, in call_model
+    tokenizer, model = _load()
+                       ^^^^^^^
+  File "/home/coder/ikt464/qa-agent/src/judge.py", line 220, in _load
+    _model = AutoModelForCausalLM.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 411, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4338, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4481, in _load_pretrained_model
+    loading_info, disk_offload_index = convert_and_load_state_dict_in_model(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/core_model_loading.py", line 1754, in convert_and_load_state_dict_in_model
+    realized_value = mapping.convert(
+                     ^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/core_model_loading.py", line 1008, in convert
+    collected_tensors = self.materialize_tensors()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/core_model_loading.py", line 970, in materialize_tensors
+    tensors = [future.result() for future in tensors if future.result() is not None]
+                                                        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/usr/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt

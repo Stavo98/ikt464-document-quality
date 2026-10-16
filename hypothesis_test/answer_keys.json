@@ -1,0 +1,45 @@
+{
+  "_about": "Verified outcome of each reviewer comment (C1, C2, ... in file order), checked against the REV A/REV B text and images. Each entry lists the statuses counted as correct; null = not scored (verification requests with no single right answer).",
+  "mazda": {
+    "file": "dataset/comments/mazda_comments.md",
+    "C1": ["fixed"],
+    "C2": ["fixed"],
+    "C3": ["fixed"],
+    "C4": ["ignored"],
+    "C5": ["ignored"],
+    "C6": ["ignored"],
+    "C7": null
+  },
+  "audi": {
+    "file": "dataset/comments/audi_comments.md",
+    "C1": ["fixed"],
+    "C2": ["fixed"],
+    "C3": ["fixed"],
+    "C4": ["fixed"],
+    "C5": ["ignored"],
+    "C6": ["ignored"],
+    "C7": ["partially implemented"],
+    "C8": null
+  },
+  "flaubert": {
+    "file": "dataset/comments/1912.05372_comments.md",
+    "C1": ["fixed"],
+    "C2": ["fixed"],
+    "C3": ["fixed"],
+    "C4": ["fixed"],
+    "C5": null
+  },
+  "nasa": {
+    "file": "dataset/comments/nasa_comments.md",
+    "C1": ["fixed"],
+    "C2": ["fixed"],
+    "C3": ["fixed"],
+    "C4": ["fixed"],
+    "C5": ["fixed", "partially implemented"],
+    "C6": ["partially implemented"],
+    "C7": ["made worse"],
+    "C8": ["fixed"],
+    "C9": ["ignored"],
+    "C10": ["made worse", "partially implemented", "ignored"]
+  }
+}

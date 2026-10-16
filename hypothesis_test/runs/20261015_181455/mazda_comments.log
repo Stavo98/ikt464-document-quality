@@ -1,0 +1,44 @@
+wrote hypothesis_test/runs/20261015_181455/mazda_comments/Mazda - REV B_d1.md
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<06:56,  1.75it/s]Loading weights:   0%|          | 2/729 [00:01<10:41,  1.13it/s]Loading weights:   1%|          | 4/729 [00:01<04:27,  2.71it/s]Loading weights:   1%|          | 5/729 [00:01<03:29,  3.45it/s]Loading weights:   1%|          | 6/729 [00:02<02:53,  4.18it/s]Loading weights:   2%|▏         | 12/729 [00:02<01:01, 11.71it/s]Loading weights:   2%|▏         | 17/729 [00:02<00:58, 12.11it/s]Loading weights:   3%|▎         | 24/729 [00:02<00:38, 18.50it/s]Loading weights:   4%|▍         | 29/729 [00:02<00:36, 19.18it/s]Loading weights:   4%|▍         | 32/729 [00:03<00:37, 18.46it/s]Loading weights:   5%|▌         | 37/729 [00:03<00:30, 22.49it/s]Loading weights:   6%|▌         | 41/729 [00:03<00:43, 15.91it/s]Loading weights:   7%|▋         | 49/729 [00:03<00:29, 23.28it/s]Loading weights:   7%|▋         | 53/729 [00:04<00:31, 21.62it/s]Loading weights:   8%|▊         | 56/729 [00:04<00:35, 19.08it/s]Loading weights:   9%|▊         | 62/729 [00:04<00:27, 24.21it/s]Loading weights:   9%|▉         | 65/729 [00:04<00:36, 18.01it/s]Loading weights:   9%|▉         | 68/729 [00:04<00:36, 18.08it/s]Loading weights:  10%|█         | 74/729 [00:05<00:27, 24.26it/s]Loading weights:  11%|█         | 78/729 [00:05<00:38, 16.75it/s]Loading weights:  12%|█▏        | 85/729 [00:05<00:28, 22.63it/s]Loading weights:  12%|█▏        | 89/729 [00:05<00:32, 19.71it/s]Loading weights:  13%|█▎        | 92/729 [00:06<00:33, 19.01it/s]Loading weights:  14%|█▎        | 99/729 [00:06<00:43, 14.37it/s]Loading weights:  15%|█▌        | 112/729 [00:07<00:26, 23.44it/s]Loading weights:  16%|█▌        | 116/729 [00:07<00:31, 19.59it/s]Loading weights:  16%|█▋        | 120/729 [00:07<00:27, 21.86it/s]Loading weights:  17%|█▋        | 124/729 [00:07<00:25, 23.76it/s]Loading weights:  18%|█▊        | 128/729 [00:08<00:35, 16.95it/s]Loading weights:  19%|█▊        | 136/729 [00:08<00:27, 21.48it/s]Loading weights:  19%|█▉        | 139/729 [00:08<00:39, 15.00it/s]Loading weights:  20%|█▉        | 144/729 [00:08<00:32, 17.85it/s]Loading weights:  20%|██        | 149/729 [00:09<00:37, 15.57it/s]Loading weights:  22%|██▏       | 157/729 [00:09<00:25, 22.54it/s]Loading weights:  22%|██▏       | 161/729 [00:09<00:35, 16.18it/s]Loading weights:  23%|██▎       | 169/729 [00:10<00:24, 22.41it/s]Loading weights:  24%|██▎       | 173/729 [00:10<00:30, 18.24it/s]Loading weights:  25%|██▍       | 179/729 [00:10<00:26, 20.89it/s]Loading weights:  25%|██▌       | 185/729 [00:10<00:25, 21.01it/s]Loading weights:  26%|██▌       | 188/729 [00:11<00:28, 19.13it/s]Loading weights:  26%|██▋       | 193/729 [00:11<00:23, 22.88it/s]Loading weights:  27%|██▋       | 196/729 [00:11<00:22, 23.82it/s]Loading weights:  27%|██▋       | 199/729 [00:11<00:30, 17.31it/s]Loading weights:  28%|██▊       | 204/729 [00:11<00:26, 19.80it/s]Loading weights:  29%|██▊       | 208/729 [00:12<00:23, 22.32it/s]Loading weights:  29%|██▉       | 211/729 [00:12<00:33, 15.37it/s]Loading weights:  30%|██▉       | 217/729 [00:12<00:24, 20.76it/s]Loading weights:  30%|███       | 220/729 [00:12<00:22, 22.23it/s]Loading weights:  31%|███       | 223/729 [00:13<00:35, 14.28it/s]Loading weights:  31%|███▏      | 229/729 [00:13<00:24, 20.21it/s]Loading weights:  32%|███▏      | 233/729 [00:13<00:27, 17.74it/s]Loading weights:  32%|███▏      | 236/729 [00:13<00:30, 16.28it/s]Loading weights:  33%|███▎      | 241/729 [00:13<00:24, 20.16it/s]Loading weights:  33%|███▎      | 244/729 [00:14<00:35, 13.68it/s]Loading weights:  34%|███▍      | 247/729 [00:14<00:35, 13.44it/s]Loading weights:  34%|███▍      | 251/729 [00:14<00:27, 17.10it/s]Loading weights:  35%|███▍      | 255/729 [00:15<00:43, 10.86it/s]Loading weights:  36%|███▌      | 263/729 [00:15<00:25, 18.13it/s]Loading weights:  37%|███▋      | 267/729 [00:15<00:22, 20.78it/s]Loading weights:  37%|███▋      | 271/729 [00:16<00:33, 13.83it/s]Loading weights:  38%|███▊      | 277/729 [00:16<00:24, 18.47it/s]Loading weights:  39%|███▊      | 281/729 [00:16<00:26, 16.77it/s]Loading weights:  39%|███▊      | 281/729 [00:16<00:26, 16.95it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/coder/ikt464/qa-agent/src/run_pdf.py", line 99, in <module>
+    main()
+  File "/home/coder/ikt464/qa-agent/src/run_pdf.py", line 76, in main
+    vision.describe_changes(images, limit=args.max_images)
+  File "/home/coder/ikt464/qa-agent/src/vision.py", line 113, in describe_changes
+    cache[key] = describe_change(c)
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/src/vision.py", line 91, in describe_change
+    return ask(images, COMPARE.format(crop_note=note))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/src/vision.py", line 47, in ask
+    processor, model = _load()
+                       ^^^^^^^
+  File "/home/coder/ikt464/qa-agent/src/vision.py", line 29, in _load
+    _model = AutoModelForImageTextToText.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 411, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4338, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4481, in _load_pretrained_model
+    loading_info, disk_offload_index = convert_and_load_state_dict_in_model(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/core_model_loading.py", line 1754, in convert_and_load_state_dict_in_model
+    realized_value = mapping.convert(
+                     ^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/core_model_loading.py", line 1008, in convert
+    collected_tensors = self.materialize_tensors()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/coder/ikt464/qa-agent/.venv/lib/python3.12/site-packages/transformers/core_model_loading.py", line 970, in materialize_tensors
+    tensors = [future.result() for future in tensors if future.result() is not None]
+                                                        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/usr/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt
