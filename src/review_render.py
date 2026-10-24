@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from .align import align_sentences, changed_only
+from .linking import candidate_changes, rank_changes
 from .locate import DocIndex, Location
 from .pdf_images import ImageChange, prompt_images
 from .schema import RevisionPair
@@ -96,17 +97,25 @@ class ReviewContext:
     changes: list[DiffChange] = field(default_factory=list)
     comments: list[Comment] = field(default_factory=list)
     images: list[ImageChange] = field(default_factory=list)  # in [I#] order
+    candidates: dict[str, list[int]] = field(default_factory=dict)  # comment id -> likely change numbers
 
 
-def build_context(pair: RevisionPair, comments: str | None, images: list[ImageChange] | None) -> ReviewContext:
+def build_context(
+    pair: RevisionPair, comments: str | None, images: list[ImageChange] | None, candidates: int = 0,
+) -> ReviewContext:
+    """candidates > 0 suggests that many likely changes per comment (see linking.py)."""
     draft = not pair.before.strip()
-    return ReviewContext(
+    ctx = ReviewContext(
         pair=pair,
         draft=draft,
         changes=[] if draft else diff_changes(pair),
         comments=parse_comments(comments),
         images=prompt_images(images or []),
     )
+    if candidates and ctx.changes:
+        texts = [f"{ch.before} {ch.after}" for ch in ctx.changes]
+        ctx.candidates = {c.id: candidate_changes(c.text, texts, candidates) for c in ctx.comments}
+    return ctx
 
 
 # ---------------------------------------------------------------- helpers
@@ -163,15 +172,56 @@ def _image_where(c: ImageChange) -> str:
 
 # ---------------------------------------------------------------- sections
 
+POSITIVE_STATUSES = ("fixed", "partially implemented", "made worse")
+
+
+def claimed_changes(entries: dict[str, dict], ctx: ReviewContext) -> dict[int, list[str]]:
+    """change number -> comment ids (in comment order) that say this change handles them."""
+    order = {c.id: n for n, c in enumerate(ctx.comments)}
+    claims: dict[int, list[str]] = {}
+    for cid, e in entries.items():
+        k = _int(e.get("change"))
+        if cid in order and k and 1 <= k <= len(ctx.changes) and _choice(e.get("status"), POSITIVE_STATUSES):
+            claims.setdefault(k, []).append(cid)
+    return {k: sorted(v, key=order.get) for k, v in claims.items()}
+
+
+def comment_entries(data: dict) -> dict[str, dict]:
+    return _by_id(_entries(data, "comments"), lambda x: _s(x).upper() or None)
+
+
+def shared_changes(entries: dict[str, dict], ctx: ReviewContext, keepers: dict | None = None) -> dict[str, str]:
+    """Comments handled by the same change: one comment keeps the change and the
+    others are covered by it. The keeper is the comment the judge said the change
+    was made for (keepers: change number -> comment id); without that, the one
+    with the highest word overlap, then the earliest. Returns {covered id: keeper id}."""
+    order = {c.id: n for n, c in enumerate(ctx.comments)}
+    text = {c.id: c.text for c in ctx.comments}
+    change_texts = [f"{ch.before} {ch.after}" for ch in ctx.changes]
+    covered = {}
+    for k, cids in claimed_changes(entries, ctx).items():
+        if len(cids) < 2:
+            continue
+        keeper = _s((keepers or {}).get(str(k))).upper()
+        if keeper not in cids:
+            score = {cid: dict(rank_changes(text[cid], change_texts)).get(k - 1, 0.0) for cid in cids}
+            keeper = max(cids, key=lambda cid: (score[cid], -order[cid]))
+        covered.update({cid: keeper for cid in cids if cid != keeper})
+    return covered
+
+
 def _render_comments(data: dict, ctx: ReviewContext, checks: list[str]) -> list[str]:
     statuses = DRAFT_STATUSES if ctx.draft else REVISION_STATUSES
-    entries = _by_id(_entries(data, "comments"), lambda x: _s(x).upper() or None)
+    entries = comment_entries(data)
+    covered = {} if ctx.draft else shared_changes(entries, ctx, data.get("_keepers"))
     known = {c.id for c in ctx.comments}
     for k in entries:
         if k not in known:
             checks.append(f"The model answered comment {k}, which does not exist.")
     before_norm = _norm(ctx.pair.before)
     lines = ["## Review comments", ""]
+    if data.get("_verified"):
+        lines += ["_Each comment was checked in its own step against its suggested changes._", ""]
     for n, c in enumerate(ctx.comments, start=1):
         lines.append(f"{n}. **{c.commenter}:** {c.text}")
         e = entries.get(c.id)
@@ -224,8 +274,15 @@ def _render_comments(data: dict, ctx: ReviewContext, checks: list[str]) -> list[
                 elif not ctx.draft and _norm(evidence) in before_norm:
                     problems.append("evidence quote also appears in BEFORE, so it does not show a change")
 
-        lines.append(f"   - **Status:** {status or _s(e.get('status')) or '—'}")
+        if c.id in covered:  # same change as an earlier/better-matching comment
+            status_text = f"covered by {covered[c.id]}"
+            where += f" — same change as {covered[c.id]}"
+        else:
+            status_text = status or _s(e.get("status")) or "—"
+        lines.append(f"   - **Status:** {status_text}")
         lines.append(f"   - **Where:** {where}")
+        if ctx.candidates.get(c.id):
+            lines.append("   - **Suggested changes:** " + ", ".join(f"[{k}]" for k in ctx.candidates[c.id]))
         lines.append(f'   - **Evidence:** "{evidence}"' if evidence else "   - **Evidence:** none")
         if problems:
             lines.append(f"   - **Check:** {'; '.join(problems)}")

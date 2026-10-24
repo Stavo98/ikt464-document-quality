@@ -22,7 +22,7 @@ from transformers import (
 
 from .load_pdf import with_page_markers
 from .pdf_images import ImageChange, changes_for_prompt
-from .review_render import ReviewContext, build_context, render_review
+from .review_render import ReviewContext, build_context, claimed_changes, comment_entries, render_review
 from .schema import RevisionPair
 
 JUDGE_MODEL = "Qwen/Qwen2.5-7B-Instruct"
@@ -94,6 +94,12 @@ COMMENT_RULES_REVISION = """- "comments" has exactly one entry per [C#] in REVIE
   and evidence is "". Do not assume a comment was handled just because a reviewer asked for it.
 - Text that is the same in BEFORE and AFTER does not show a change."""
 
+CANDIDATE_RULES = """- After each comment, "likely related changes" lists changes that share words with it, best
+  first. Check those first: if one of them handles the comment, give its number as "change" and
+  quote its AFTER text. The handling change can also be a different one, or there may be none."""
+
+DEFAULT_CANDIDATES = 5  # suggested changes per comment; 0 turns the hints off
+
 IMAGE_RULES_REVISION = """- "images" has exactly one entry per [I#] in IMAGE CHANGES. Never invent image changes.
   "fits_text": does the image change agree with the text (e.g. a date in a header image should
   match the dates in the text)?"""
@@ -145,7 +151,12 @@ FIRST_DRAFT_SYSTEM = (
 def _comments_block(ctx: ReviewContext, target: str) -> str:
     if not ctx.comments:
         return ""
-    lines = [f"[{c.id}] {c.commenter}: {c.text}" for c in ctx.comments]
+    lines = []
+    for c in ctx.comments:
+        line = f"[{c.id}] {c.commenter}: {c.text}"
+        if ctx.candidates.get(c.id):
+            line += " (likely related changes: " + ", ".join(f"[{k}]" for k in ctx.candidates[c.id]) + ")"
+        lines.append(line)
     return f"REVIEW COMMENTS on {target}:\n" + "\n".join(lines) + "\n\n"
 
 
@@ -195,6 +206,8 @@ def _prompt_for(ctx: ReviewContext, template: str | None) -> str:
     rules = [REVISION_RULES]
     if ctx.comments:
         rules.append(COMMENT_RULES_REVISION)
+        if ctx.candidates:
+            rules.append(CANDIDATE_RULES)
     if ctx.images:
         rules.append(IMAGE_RULES_REVISION)
     return (
@@ -206,7 +219,8 @@ def _prompt_for(ctx: ReviewContext, template: str | None) -> str:
         + "\n".join(rules) + "\n\n"
         f"{_comments_block(ctx, 'the BEFORE version')}"
         f"Document id: {ctx.pair.doc_id}\n"
-        f"IteraTeR intent (weak hint): {ctx.pair.iterater_intent}\n\n"
+        + (f"IteraTeR intent (weak hint): {ctx.pair.iterater_intent}\n" if ctx.pair.iterater_intent else "")
+        + "\n"
         f"TEMPLATE:\n{template_block}\n\n"
         f"CHANGED SENTENCES:\n{diffs_for_prompt(ctx)}\n\n"
         f"{_images_block(ctx, 'IMAGE CHANGES')}"
@@ -218,8 +232,9 @@ def build_prompt(
     template: str | None,
     comments: str | None = None,
     images: list[ImageChange] | None = None,
+    candidates: int = DEFAULT_CANDIDATES,
 ) -> str:
-    return _prompt_for(build_context(pair, comments, images), template)
+    return _prompt_for(build_context(pair, comments, images, candidates), template)
 
 
 def unload() -> None:
@@ -319,14 +334,117 @@ def parse_json(text: str) -> dict | None:
     return None
 
 
+VERIFY_SYSTEM = (
+    "You check whether one reviewer comment was handled by a document revision. "
+    "You answer with a single JSON object."
+)
+
+VERIFY_PROMPT = """A reviewer commented on the previous version of a document. Below are the changes that
+are most likely related to the comment. Decide whether any of them handles the comment.
+
+A change handles a comment when it responds to the reviewer's concern, even in different words:
+it may reword or soften a claim, add evidence, a citation, a method detail or an explanation,
+remove a problem, or fix what was pointed out.
+
+COMMENT ({commenter}): {comment}
+
+CHANGES:
+{changes}
+
+Reply with ONE JSON object and nothing else:
+{{"change": <number of the change that handles it, or null>,
+  "status": "fixed | partially implemented | made worse | ignored",
+  "evidence": "<quote copied word for word from that change's AFTER text, or empty>"}}
+- fixed: the change does what was asked or resolves the concern.
+- partially implemented: it addresses part of the concern.
+- made worse: it makes the pointed-out problem worse.
+- ignored: none of these changes responds to the comment."""
+
+
+def _verify_comments(ctx: ReviewContext, data: dict, model: str | None) -> None:
+    """Re-check every comment on its own against its suggested changes, and let
+    that focused answer replace the comment's entry from the main pass. In one
+    big pass the model mostly answers "ignored", even when the handling change
+    is among the suggestions."""
+    by_id = {c.id: c for c in ctx.comments}
+    entries = {str(e.get("id", "")).upper(): e for e in data.get("comments", []) if isinstance(e, dict)}
+    for cid, nums in ctx.candidates.items():
+        if not nums:
+            continue
+        c = by_id[cid]
+        changes = "\n\n".join(
+            f"[{n}] {ctx.changes[n - 1].kind}\n"
+            f"BEFORE: {_clip(ctx.changes[n - 1].before) or '(none)'}\n"
+            f"AFTER:  {_clip(ctx.changes[n - 1].after) or '(none)'}"
+            for n in nums
+        )
+        prompt = VERIFY_PROMPT.format(commenter=c.commenter, comment=c.text, changes=changes)
+        answer = parse_json(call_model(prompt, system=VERIFY_SYSTEM, model_name=model))
+        if answer is None:
+            continue  # keep the main-pass entry
+        entry = entries.setdefault(cid, {"id": cid})
+        entry.update({
+            "status": answer.get("status"),
+            "change": answer.get("change"),
+            "image": None,
+            "evidence": answer.get("evidence") or "",
+        })
+    data["comments"] = list(entries.values())
+    data["_verified"] = True
+
+
+KEEPER_PROMPT = """Several reviewer comments say that the same change in a document revision handles them.
+Decide which ONE comment this change was most directly made for.
+
+CHANGE [{number}] {kind}
+BEFORE: {before}
+AFTER:  {after}
+
+COMMENTS:
+{comments}
+
+Reply with ONE JSON object and nothing else:
+{{"comment": "<id of the comment the change was made for, e.g. C3>", "why": "<one sentence>"}}"""
+
+
+def _choose_keepers(ctx: ReviewContext, data: dict, model: str | None) -> None:
+    """For each change claimed by several comments, ask which comment it was made
+    for; review_render marks the others "covered by" that comment."""
+    text = {c.id: (c.commenter, c.text) for c in ctx.comments}
+    keepers = {}
+    for k, cids in claimed_changes(comment_entries(data), ctx).items():
+        if len(cids) < 2:
+            continue
+        ch = ctx.changes[k - 1]
+        prompt = KEEPER_PROMPT.format(
+            number=k, kind=ch.kind,
+            before=_clip(ch.before) or "(none)", after=_clip(ch.after) or "(none)",
+            comments="\n".join(f"[{cid}] {text[cid][0]}: {text[cid][1]}" for cid in cids),
+        )
+        answer = parse_json(call_model(prompt, system=VERIFY_SYSTEM, model_name=model))
+        choice = str((answer or {}).get("comment", "")).strip().strip("[]").upper()
+        if choice in cids:
+            keepers[str(k)] = choice
+    data["_keepers"] = keepers
+
+
+def _clip(text: str, n: int = 700) -> str:
+    text = re.sub(r"\s+", " ", text or "").strip()
+    return text if len(text) <= n else text[:n] + " …"
+
+
 def review_pair(
     pair: RevisionPair,
     template: str | None,
     comments: str | None = None,
     images: list[ImageChange] | None = None,
     model: str | None = None,
+    candidates: int = DEFAULT_CANDIDATES,
+    verify: bool = True,
 ) -> str:
-    ctx = build_context(pair, comments, images)
+    """verify: with comments and suggested changes, check each comment in its
+    own short call (see _verify_comments)."""
+    ctx = build_context(pair, comments, images, candidates)
     prompt = _prompt_for(ctx, template)
     system = FIRST_DRAFT_SYSTEM if ctx.draft else REVISION_SYSTEM
     raw = call_model(prompt, system=system, model_name=model)
@@ -335,4 +453,8 @@ def review_pair(
         raw = call_model(prompt + "\nYour previous reply was not valid JSON. Reply with the JSON object only.",
                          system=system, model_name=model)
         data = parse_json(raw)
+    if data is not None and verify and ctx.candidates:
+        _verify_comments(ctx, data, model)
+    if data is not None and ctx.comments and not ctx.draft:
+        _choose_keepers(ctx, data, model)
     return render_review(data, raw, ctx)

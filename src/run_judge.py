@@ -1,13 +1,24 @@
-"""Run the revision judge on revision pairs and save Markdown reviews."""
+"""Run the revision judge on revision pairs and save Markdown reviews.
+
+Default mode reviews plain revision pairs. With --hypothesis (Re3 only) every
+document that has annotated review requests is reviewed twice - with and
+without those requests as reviewer comments - and the human annotations are
+saved as an answer key, so hypothesis_test/tally.py can score the run:
+
+  python -m src.run_judge --dataset re3 --hypothesis --n 42 --out-dir hypothesis_test/runs/re3_qwen
+"""
 
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
+import json
+from dataclasses import replace
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .judge import build_prompt, review_pair
+from . import judge
+from .judge import DEFAULT_CANDIDATES, build_prompt, review_pair
 
 
 def iter_dataset_pairs(dataset: str, split: str):
@@ -20,11 +31,68 @@ def iter_dataset_pairs(dataset: str, split: str):
     raise ValueError(f"unknown dataset {dataset!r}; use 're3' or 'iterater'")
 
 
+def _header(doc_id: str, model: str, comments: str, candidates: int = 0, verify: bool = False) -> str:
+    generated = datetime.now(ZoneInfo("Europe/Oslo")).strftime("%Y-%m-%d %H:%M")
+    return (
+        f"# Review of {doc_id}\n\n"
+        f"- **Document:** {doc_id}\n"
+        f"- **Comments:** {comments}\n"
+        f"- **Suggested changes per comment:** {candidates if candidates else 'off'}\n"
+        f"- **Per-comment check:** {'on' if verify else 'off'}\n"
+        f"- **Judge model:** {model}\n"
+        f"- **Generated:** {generated}\n\n"
+    )
+
+
+def run_hypothesis(args, template: str | None, out: Path) -> None:
+    """Both variants per reviewed Re3 document, in the folder layout tally.py reads:
+    <out>/<doc>_comments/<doc>_review.md, <out>/<doc>_nocomments/<doc>_review.md,
+    plus <out>/answer_key.json (statuses) and <out>/gold_links.json (which changes
+    address each request)."""
+    from .load_re3 import answer_key, comments_markdown, gold_links, iter_reviewed_pairs
+
+    key_path = out / "answer_key.json"
+    keys = json.loads(key_path.read_text(encoding="utf-8")) if key_path.exists() else {}
+    link_path = out / "gold_links.json"
+    links = json.loads(link_path.read_text(encoding="utf-8")) if link_path.exists() else {}
+    variants = args.variants.split()
+    for i, (pair, requests) in enumerate(iter_reviewed_pairs()):
+        if i >= args.n:
+            break
+        if not args.intent_hint:
+            pair = replace(pair, iterater_intent=None)  # keep the variants identical apart from comments
+        comments = comments_markdown(requests)
+        keys[pair.doc_id] = answer_key(requests)
+        links[pair.doc_id] = gold_links(pair, requests)
+        key_path.write_text(json.dumps(keys, indent=1), encoding="utf-8")  # saved as we go
+        link_path.write_text(json.dumps(links, indent=1), encoding="utf-8")
+        for variant in variants:
+            folder = out / f"{pair.doc_id}_{variant}"
+            path = folder / f"{pair.doc_id}_review.md"
+            if path.exists() and not args.overwrite:
+                print("skip", path, "(exists)")  # lets an interrupted run continue
+                continue
+            given = comments if variant == "comments" else None
+            if args.print_prompt:
+                review = build_prompt(pair, template=template, comments=given, candidates=args.candidates)
+            else:
+                review = review_pair(pair, template=template, comments=given, model=args.model,
+                                     candidates=args.candidates, verify=not args.no_verify)
+            folder.mkdir(parents=True, exist_ok=True)
+            if given:
+                (folder / f"{pair.doc_id}_comments.md").write_text(given, encoding="utf-8")
+            label = f"{len(requests)} review requests from Re3-Sci" if given else "none"
+            header = _header(pair.doc_id, args.model, label, args.candidates if given else 0,
+                             bool(given and args.candidates and not args.no_verify))
+            path.write_text(header + review, encoding="utf-8")
+            print("wrote", path, flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", choices=("re3", "iterater"), default="re3")
     parser.add_argument("--split", default="train")
-    parser.add_argument("--n", type=int, default=1)
+    parser.add_argument("--n", type=int, default=1, help="max documents")
     parser.add_argument("--out-dir", default="data/reviews")
     parser.add_argument(
         "--template",
@@ -36,27 +104,41 @@ def main() -> None:
         action="store_true",
         help="Print the prompt instead of pretending a model ran.",
     )
+    parser.add_argument("--model", default=judge.JUDGE_MODEL, help="Hugging Face id of the judge model")
+    parser.add_argument("--hypothesis", action="store_true",
+                        help="Re3 only: review each annotated document with and without its review "
+                             "requests, and save the answer key")
+    parser.add_argument("--variants", default="comments nocomments", help="with --hypothesis")
+    parser.add_argument("--intent-hint", action="store_true",
+                        help="include Re3's edit intent as a hint in the prompt (off by default)")
+    parser.add_argument("--overwrite", action="store_true", help="redo reviews that already exist")
+    parser.add_argument("--candidates", type=int, default=DEFAULT_CANDIDATES,
+                        help="likely related changes suggested per comment (0 = off)")
+    parser.add_argument("--no-verify", action="store_true",
+                        help="do not re-check each comment in its own step (needs --candidates)")
     args = parser.parse_args()
 
     template = args.template or None
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
+    if args.hypothesis:
+        if args.dataset != "re3":
+            parser.error("--hypothesis needs --dataset re3 (only Re3 has annotated review requests)")
+        run_hypothesis(args, template, out)
+        return
+
     split = "re3" if args.dataset == "re3" and args.split == "train" else args.split
 
     for i, pair in enumerate(iter_dataset_pairs(args.dataset, split)):
         if i >= args.n:
             break
+        if not args.intent_hint:
+            pair = replace(pair, iterater_intent=None)
         prompt = build_prompt(pair, template=template)
-        review = prompt if args.print_prompt else review_pair(pair, template=template)
-        generated = datetime.now(ZoneInfo("Europe/Oslo")).strftime("%Y-%m-%d %H:%M")
-        header = (
-            f"# Review of {pair.doc_id}\n\n"
-            f"- **Document:** {pair.doc_id}\n"
-            f"- **Generated:** {generated}\n\n"
-        )
+        review = prompt if args.print_prompt else review_pair(pair, template=template, model=args.model)
         path = out / f"{pair.doc_id}_d{pair.revision_depth}_review.md"
-        path.write_text(header + review, encoding="utf-8")
+        path.write_text(_header(pair.doc_id, args.model, "none") + review, encoding="utf-8")
         print("wrote", path)
 
 

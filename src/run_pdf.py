@@ -56,6 +56,10 @@ def main() -> None:
     parser.add_argument("--model", default=judge.JUDGE_MODEL, help="Hugging Face id of the judge (text) model")
     parser.add_argument("--vision-model", default="Qwen/Qwen2.5-VL-7B-Instruct",
                         help="Hugging Face id of the model that describes images")
+    parser.add_argument("--candidates", type=int, default=judge.DEFAULT_CANDIDATES,
+                        help="likely related changes suggested per comment (0 = off)")
+    parser.add_argument("--no-verify", action="store_true",
+                        help="do not re-check each comment in its own step (needs --candidates)")
     args = parser.parse_args()
     before = None if args.before.lower() == "none" else args.before
 
@@ -85,7 +89,8 @@ def main() -> None:
     if args.comment:
         comments = Path(args.comment).read_text(encoding="utf-8")
 
-    review = review_pair(pair, template=args.template or None, comments=comments, images=images, model=args.model)
+    review = review_pair(pair, template=args.template or None, comments=comments, images=images,
+                         model=args.model, candidates=args.candidates, verify=not args.no_verify)
     generated = datetime.now().strftime("%Y-%m-%d %H:%M")
     header = (
         f"# Review of {pair.doc_id}\n\n"
@@ -93,6 +98,8 @@ def main() -> None:
         f"- **Before PDF:** {before or 'none'}\n"
         f"- **After PDF:** {args.after}\n"
         f"- **Comments:** {args.comment or 'none'}\n"
+        f"- **Suggested changes per comment:** {args.candidates if comments and args.candidates else 'off'}\n"
+        f"- **Per-comment check:** {'on' if comments and args.candidates and not args.no_verify else 'off'}\n"
         f"- **Judge model:** {args.model}\n"
         f"- **Vision model:** {args.vision_model if images and not args.no_vision else 'none'}\n"
         f"- **Generated:** {generated}\n\n"
