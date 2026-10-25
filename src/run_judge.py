@@ -6,12 +6,18 @@ without those requests as reviewer comments - and the human annotations are
 saved as an answer key, so hypothesis_test/tally.py can score the run:
 
   python -m src.run_judge --dataset re3 --hypothesis --n 42 --out-dir hypothesis_test/runs/re3_qwen
+
+Control run: --shuffle-comments gives every document the review requests of a
+different document (fixed by --seed). The output folder name always gets
+"_random", and the answer key expects "ignored" for every comment, since none
+of them belongs to the document.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
@@ -44,6 +50,15 @@ def _header(doc_id: str, model: str, comments: str, candidates: int = 0, verify:
     )
 
 
+def shuffled_sources(doc_ids: list[str], seed: int) -> dict[str, str]:
+    """Each document -> a different document whose comments it gets. A random
+    cycle, so no document keeps its own comments and every comment set is used
+    exactly once."""
+    order = list(doc_ids)
+    random.Random(seed).shuffle(order)
+    return {order[i]: order[(i + 1) % len(order)] for i in range(len(order))}
+
+
 def run_hypothesis(args, template: str | None, out: Path) -> None:
     """Both variants per reviewed Re3 document, in the folder layout tally.py reads:
     <out>/<doc>_comments/<doc>_review.md, <out>/<doc>_nocomments/<doc>_review.md,
@@ -56,14 +71,29 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
     link_path = out / "gold_links.json"
     links = json.loads(link_path.read_text(encoding="utf-8")) if link_path.exists() else {}
     variants = args.variants.split()
-    for i, (pair, requests) in enumerate(iter_reviewed_pairs()):
+    reviewed = list(iter_reviewed_pairs())
+    source = {}
+    if args.shuffle_comments:
+        # donors come from all annotated documents, so this also works with a small --n
+        source = shuffled_sources([p.doc_id for p, _ in reviewed], args.seed)
+        (out / "comment_sources.json").write_text(json.dumps(
+            {"seed": args.seed, "document -> comments taken from": source}, indent=1), encoding="utf-8")
+    requests_of = {p.doc_id: r for p, r in reviewed}
+    for i, (pair, requests) in enumerate(reviewed):
         if i >= args.n:
             break
         if not args.intent_hint:
             pair = replace(pair, iterater_intent=None)  # keep the variants identical apart from comments
-        comments = comments_markdown(requests)
-        keys[pair.doc_id] = answer_key(requests)
-        links[pair.doc_id] = gold_links(pair, requests)
+        if args.shuffle_comments:
+            requests = requests_of[source[pair.doc_id]]
+            comments = comments_markdown(requests)
+            # none of these comments belongs to this document: the right answer is always "ignored"
+            keys[pair.doc_id] = {c: ["ignored"] for c in answer_key(requests)}
+            links[pair.doc_id] = {}
+        else:
+            comments = comments_markdown(requests)
+            keys[pair.doc_id] = answer_key(requests)
+            links[pair.doc_id] = gold_links(pair, requests)
         key_path.write_text(json.dumps(keys, indent=1), encoding="utf-8")  # saved as we go
         link_path.write_text(json.dumps(links, indent=1), encoding="utf-8")
         for variant in variants:
@@ -81,7 +111,12 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
             folder.mkdir(parents=True, exist_ok=True)
             if given:
                 (folder / f"{pair.doc_id}_comments.md").write_text(given, encoding="utf-8")
-            label = f"{len(requests)} review requests from Re3-Sci" if given else "none"
+            label = "none"
+            if given and args.shuffle_comments:
+                label = (f"{len(requests)} review requests from a DIFFERENT paper "
+                         f"({source[pair.doc_id]}, shuffled control, seed {args.seed})")
+            elif given:
+                label = f"{len(requests)} review requests from Re3-Sci"
             header = _header(pair.doc_id, args.model, label, args.candidates if given else 0,
                              bool(given and args.candidates and not args.no_verify))
             path.write_text(header + review, encoding="utf-8")
@@ -116,10 +151,20 @@ def main() -> None:
                         help="likely related changes suggested per comment (0 = off)")
     parser.add_argument("--no-verify", action="store_true",
                         help="do not re-check each comment in its own step (needs --candidates)")
+    parser.add_argument("--shuffle-comments", action="store_true",
+                        help="control run (with --hypothesis): give each document the review requests of a "
+                             "different document; the output folder name gets '_random'")
+    parser.add_argument("--seed", type=int, default=0, help="random seed for --shuffle-comments")
     args = parser.parse_args()
 
     template = args.template or None
     out = Path(args.out_dir)
+    if args.shuffle_comments:
+        if not args.hypothesis:
+            parser.error("--shuffle-comments needs --hypothesis")
+        if "random" not in out.name:
+            out = out.with_name(out.name + "_random")  # never mistaken for a run with the real comments
+        print("shuffled control run -> output folder", out, flush=True)
     out.mkdir(parents=True, exist_ok=True)
 
     if args.hypothesis:
