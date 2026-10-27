@@ -11,6 +11,16 @@ Control run: --shuffle-comments gives every document the review requests of a
 different document (fixed by --seed). The output folder name always gets
 "_random", and the answer key expects "ignored" for every comment, since none
 of them belongs to the document.
+
+Previous-revision test: --variants "prev noprev" reviews each document with its
+review requests twice - once with the previous revision (the diff, as in
+"comments") and once from the final text only. The output folder name always
+gets "prev-vs-noprev". Use --candidates 0 --no-verify for a fair comparison:
+suggested changes and the per-comment check need a diff, so "noprev" cannot use them.
+
+Deficiency test: --variants "prev-nc noprev-nc" is the same pair without reviewer
+comments, so every problem in the review is the model's own. The output folder
+name always gets "deficiencies".
 """
 
 from __future__ import annotations
@@ -37,11 +47,24 @@ def iter_dataset_pairs(dataset: str, split: str):
     raise ValueError(f"unknown dataset {dataset!r}; use 're3' or 'iterater'")
 
 
-def _header(doc_id: str, model: str, comments: str, candidates: int = 0, verify: bool = False) -> str:
+# variant -> what the judge gets: reviewer comments? the previous revision?
+VARIANTS = {
+    "comments": {"comments": True, "previous": True},
+    "nocomments": {"comments": False, "previous": True},
+    "prev": {"comments": True, "previous": True},     # previous-revision test: same as "comments"
+    "noprev": {"comments": True, "previous": False},  # previous-revision test: final text only
+    "prev-nc": {"comments": False, "previous": True},     # deficiency test: no comments, with the diff
+    "noprev-nc": {"comments": False, "previous": False},  # deficiency test: no comments, final text only
+}
+
+
+def _header(doc_id: str, model: str, comments: str, candidates: int = 0, verify: bool = False,
+            previous: bool = True) -> str:
     generated = datetime.now(ZoneInfo("Europe/Oslo")).strftime("%Y-%m-%d %H:%M")
     return (
         f"# Review of {doc_id}\n\n"
         f"- **Document:** {doc_id}\n"
+        f"- **Previous revision:** {'shown (diff)' if previous else 'not shown (final text only)'}\n"
         f"- **Comments:** {comments}\n"
         f"- **Suggested changes per comment:** {candidates if candidates else 'off'}\n"
         f"- **Per-comment check:** {'on' if verify else 'off'}\n"
@@ -71,6 +94,9 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
     link_path = out / "gold_links.json"
     links = json.loads(link_path.read_text(encoding="utf-8")) if link_path.exists() else {}
     variants = args.variants.split()
+    unknown = set(variants) - set(VARIANTS)
+    if unknown:
+        raise SystemExit(f"unknown variant(s) {sorted(unknown)}; choose from {list(VARIANTS)}")
     reviewed = list(iter_reviewed_pairs())
     source = {}
     if args.shuffle_comments:
@@ -102,11 +128,13 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
             if path.exists() and not args.overwrite:
                 print("skip", path, "(exists)")  # lets an interrupted run continue
                 continue
-            given = comments if variant == "comments" else None
+            given = comments if VARIANTS[variant]["comments"] else None
+            # noprev: no previous revision, so judge reviews the final text alone (draft mode)
+            doc = pair if VARIANTS[variant]["previous"] else replace(pair, before="")
             if args.print_prompt:
-                review = build_prompt(pair, template=template, comments=given, candidates=args.candidates)
+                review = build_prompt(doc, template=template, comments=given, candidates=args.candidates)
             else:
-                review = review_pair(pair, template=template, comments=given, model=args.model,
+                review = review_pair(doc, template=template, comments=given, model=args.model,
                                      candidates=args.candidates, verify=not args.no_verify)
             folder.mkdir(parents=True, exist_ok=True)
             if given:
@@ -117,8 +145,10 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
                          f"({source[pair.doc_id]}, shuffled control, seed {args.seed})")
             elif given:
                 label = f"{len(requests)} review requests from Re3-Sci"
-            header = _header(pair.doc_id, args.model, label, args.candidates if given else 0,
-                             bool(given and args.candidates and not args.no_verify))
+            uses_diff = VARIANTS[variant]["previous"]  # suggestions and the check need a diff
+            header = _header(pair.doc_id, args.model, label, args.candidates if given and uses_diff else 0,
+                             bool(given and uses_diff and args.candidates and not args.no_verify),
+                             previous=uses_diff)
             path.write_text(header + review, encoding="utf-8")
             print("wrote", path, flush=True)
 
@@ -143,7 +173,8 @@ def main() -> None:
     parser.add_argument("--hypothesis", action="store_true",
                         help="Re3 only: review each annotated document with and without its review "
                              "requests, and save the answer key")
-    parser.add_argument("--variants", default="comments nocomments", help="with --hypothesis")
+    parser.add_argument("--variants", default="comments nocomments",
+                        help="with --hypothesis: any of comments, nocomments, prev, noprev, prev-nc, noprev-nc")
     parser.add_argument("--intent-hint", action="store_true",
                         help="include Re3's edit intent as a hint in the prompt (off by default)")
     parser.add_argument("--overwrite", action="store_true", help="redo reviews that already exist")
@@ -165,6 +196,12 @@ def main() -> None:
         if "random" not in out.name:
             out = out.with_name(out.name + "_random")  # never mistaken for a run with the real comments
         print("shuffled control run -> output folder", out, flush=True)
+    if "noprev" in args.variants.split() and "prev-vs-noprev" not in out.name:
+        out = out.with_name(out.name + "_prev-vs-noprev")  # the folder name says which test it is
+        print("previous-revision test -> output folder", out, flush=True)
+    if "noprev-nc" in args.variants.split() and "deficiencies" not in out.name:
+        out = out.with_name(out.name + "_deficiencies")
+        print("deficiency test (no comments) -> output folder", out, flush=True)
     out.mkdir(parents=True, exist_ok=True)
 
     if args.hypothesis:

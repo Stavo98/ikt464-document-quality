@@ -197,11 +197,15 @@ def _prompt_for(ctx: ReviewContext, template: str | None) -> str:
             "You review the first draft of a document.\n\n"
             f"{JSON_RULES}\n\nJSON schema:\n{_schema(DRAFT_SCHEMA, ctx, DRAFT_COMMENTS, DRAFT_IMAGES)}\n\n"
             + "\n".join(rules) + "\n\n"
-            f"{_comments_block(ctx, 'this draft')}"
             f"Document id: {ctx.pair.doc_id}\n\n"
             f"TEMPLATE:\n{template_block}\n\n"
             f"DRAFT:\n{with_page_markers(pages) if pages else ctx.pair.after}\n\n"
             f"{_images_block(ctx, 'IMAGES')}"
+            # comments after the (long) draft text, plus the full list of ids: with the
+            # comments first, the model answered only C1 (the schema example)
+            f"{_comments_block(ctx, 'this draft')}"
+            + (f'Your JSON must contain one "comments" entry for each of: '
+               f'{", ".join(c.id for c in ctx.comments)}.\n' if ctx.comments else "")
         )
     rules = [REVISION_RULES]
     if ctx.comments:
