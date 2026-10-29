@@ -15,12 +15,12 @@ of them belongs to the document.
 Previous-revision test: --variants "prev noprev" reviews each document with its
 review requests twice - once with the previous revision (the diff, as in
 "comments") and once from the final text only. The output folder name always
-gets "prev-vs-noprev". Use --candidates 0 --no-verify for a fair comparison:
+gets "prev-vs-noprev_withcomments". Use --candidates 0 --no-verify for a fair comparison:
 suggested changes and the per-comment check need a diff, so "noprev" cannot use them.
 
 Deficiency test: --variants "prev-nc noprev-nc" is the same pair without reviewer
 comments, so every problem in the review is the model's own. The output folder
-name always gets "deficiencies".
+name always gets "prev-vs-noprev_nocomments".
 """
 
 from __future__ import annotations
@@ -197,10 +197,10 @@ def main() -> None:
             out = out.with_name(out.name + "_random")  # never mistaken for a run with the real comments
         print("shuffled control run -> output folder", out, flush=True)
     if "noprev" in args.variants.split() and "prev-vs-noprev" not in out.name:
-        out = out.with_name(out.name + "_prev-vs-noprev")  # the folder name says which test it is
+        out = out.with_name(out.name + "_prev-vs-noprev_withcomments")  # the folder name says which test it is
         print("previous-revision test -> output folder", out, flush=True)
-    if "noprev-nc" in args.variants.split() and "deficiencies" not in out.name:
-        out = out.with_name(out.name + "_deficiencies")
+    if "noprev-nc" in args.variants.split() and not any(w in out.name for w in ("nocomments", "deficiencies")):
+        out = out.with_name(out.name + "_prev-vs-noprev_nocomments")
         print("deficiency test (no comments) -> output folder", out, flush=True)
     out.mkdir(parents=True, exist_ok=True)
 

@@ -409,7 +409,7 @@ def deficiency_section(rows: dict) -> list[str]:
     op, on = sum(p["own"].values()), sum(n["own"].values())
     body.append(["**total**", tp, op, tn, on])
     body.append(["reviewer comments restated as a problem", tp - op, "", tn - on, ""])
-    body.append(["quotes not found in the paper", p["unplaced"], "", n["unplaced"], ""])
+    body.append(["comment evidence quotes not found in the paper", p["unplaced"], "", n["unplaced"], ""])
     out += [table(["section", "prev: all", "prev: new", "noprev: all", "noprev: new"], body), ""]
     more = sum(b > a for _, a, b in s["own_per_doc"])
     less = sum(b < a for _, a, b in s["own_per_doc"])
@@ -428,8 +428,9 @@ def deficiency_section(rows: dict) -> list[str]:
             "- **Reviewer comment restated as a problem:** an entry in those sections that repeats a reviewer "
             "comment (it shares a 6-word phrase with the comments, its location quotes a comment, or half of "
             "its content words come from one comment). Looser paraphrases are not detected and count as new.",
-            "- **Quotes not found in the paper:** places where the model quoted text as its evidence or location "
-            "and that text does not appear in the paper.",
+            "- **Comment evidence quotes not found in the paper:** quotes the model gave as evidence for a "
+            "reviewer-comment status that do not appear in the paper. The locations of the problems it raised "
+            "are not checked.",
             "- With the previous revision the model reviews only the changed sentences; from the final text "
             "only, it reviews the whole paper.", ""]
     return out
@@ -448,7 +449,6 @@ def deficiency_nocomments_section(rows: dict) -> list[str]:
     body.append(["per document (mean)", f"{tp / max(1, k):.1f}", f"{tn / max(1, k):.1f}"])
     body.append(["documents with no problem listed", sum(a == 0 for _, a, _ in s["own_per_doc"]),
                  sum(b == 0 for _, _, b in s["own_per_doc"])])
-    body.append(["quotes not found in the paper", p["unplaced"], n["unplaced"]])
     out += [table(["problems raised by the model", "with previous revision", "final text only"], body), ""]
     more = sum(b > a for _, a, b in s["own_per_doc"])
     less = sum(b < a for _, a, b in s["own_per_doc"])
@@ -458,8 +458,6 @@ def deficiency_nocomments_section(rows: dict) -> list[str]:
             "- **Problem raised by the model:** an entry in the review's Writing errors, Meaning changes, Flow, "
             "Template and layout or Other notes section. There is no answer key for these, so they are counted, "
             "not checked for correctness.",
-            "- **Quotes not found in the paper:** places where the model quoted text as its evidence or location "
-            "and that text does not appear in the paper.",
             "- With the previous revision the model reviews only the changed sentences; from the final text "
             "only, it reviews the whole paper.", ""]
     return out
