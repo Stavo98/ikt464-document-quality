@@ -2,4 +2,4 @@
 venv/
 
 __pycache__/
-hypothesis_test/
+hypothesis_test/runs
