@@ -38,6 +38,8 @@ This rerun covers the two main outcomes. The original pilot, judge calibration, 
 
 ## Inspect the saved comparison
 
+See the [verified server results](results/README.md) for the run inventory, paired scores and an analysis of failed responses.
+
 ```sh
 python studies/borealis/analyze.py
 ```
