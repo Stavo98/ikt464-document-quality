@@ -2,6 +2,42 @@
 
 Did Borealis outperform its parent model, Gemma 3, under the same review instructions? Gemma scored higher on both tasks in this sample.
 
+## Run the comparison
+
+From the repository root, check the 30 documents and 180 tasks offline. This only needs Python.
+
+```sh
+python studies/borealis/run.py --check
+```
+
+For fresh answers, use a Python 3.12 environment with CUDA. The original run used a 32 GB V100. Allow about 50 GB of disk space for both BF16 checkpoints. You need access to [Gemma 3](https://huggingface.co/google/gemma-3-12b-it) and [Borealis](https://huggingface.co/NbAiLab/borealis-12b) on Hugging Face. Sign in with `hf auth login` after installing the study dependencies, or set `HF_TOKEN` in the environment.
+
+```sh
+python -m pip install -r studies/borealis/requirements.txt
+python studies/borealis/run.py --limit 1
+python studies/borealis/run.py
+```
+
+The trial uses one document, both models and three seeds (36 responses). It still downloads both checkpoints. The full run generates 1,080 responses and scores revisions locally in `revisions.csv`. Repeat a command to resume it. Use `--name repeat2` for an independent run.
+
+### Optional paid comprehension grading
+
+Set `OPENAI_API_KEY` in the environment and run the following to reuse the generated answers and score both outcomes. This sends the source, references and anonymous answers to OpenAI for 540 paid judgments in a full run. Use the same `--limit` or `--name` if you used one earlier.
+
+```sh
+python studies/borealis/run.py --judge
+```
+
+Check the judge model and estimated rates in [config.json](config.json) before running. The script pauses at an estimated $30 per run. Actual charges depend on your provider. If a request is interrupted, verify its billing status before clearing its `.pending` file. Completed grades are reused. The combined table is `paired_families.csv` in the printed run folder.
+
+### Change the experiment
+
+Edit [prompt.py](prompt.py) for instructions, [config.json](config.json) for sampling or hardware, and [cases.jsonl](cases.jsonl) for questions, constructed revisions and reference answers. [documents.jsonl](documents.jsonl) holds the source excerpts. Keep six tasks per document. Changes to inputs or runner code select a new run folder automatically.
+
+This rerun covers the two main outcomes. The original pilot, judge calibration, extra revision audit, NorQuAD benchmark and remote orchestration are excluded. New results have fewer validation checks than the original study.
+
+## Inspect the saved comparison
+
 ```sh
 python studies/borealis/analyze.py
 ```
@@ -16,6 +52,8 @@ Differences are in percentage points (pp). Negative values favor Gemma.
 ## What was measured
 
 The [30 document families](sources.csv) cover 15 Statistics Norway topics and 15 parliamentary proposals. Each supplied three questions and three constructed revisions. Both models answered each item with three random seeds under the same 512-token limit.
+
+The excerpts use [Statistics Norway text under CC BY 4.0](https://www.ssb.no/diverse/lisens) and [Stortinget text under NLOD 2.0](https://data.stortinget.no/om-datatjenesten/bruksvilkar/). We extracted prose, normalized whitespace and omitted navigation and tables. The altered versions are research examples created for this study.
 
 An AI judge scored answers for correctness and support in the document, with model identities hidden and answer order reversed for a second judgment. Revision scores used the predicted label against a fixed reference. Failed responses counted as zero. Borealis had 96 such failures in 540 main responses and Gemma had none. The gap therefore reflects output reliability as well as comprehension. The sample was curated and grading lacked human validation.
 

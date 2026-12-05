@@ -1,22 +1,16 @@
-.venv*/
+.venv/
 venv/
+
 __pycache__/
-*.py[cod]
-.pytest_cache/
-graphify-out/
+hypothesis_test/runs
+
+# Local study environments, credentials and generated files
+.venv-*/
 .env
 .env.*
 !.env.example
-
-# Local inputs, model downloads and generated results
+graphify-out/
 *.safetensors
 *.gguf
-models/
-runtime/
-runs/
-output/
-/legacy/dataset/
-/legacy/inputs.zip
-/legacy/data/
-/data/reviews/
-/data/samples/
+/studies/*/runs/
+/studies/*/models/

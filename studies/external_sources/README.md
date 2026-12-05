@@ -37,9 +37,50 @@ The secondary reviewer saw no condition labels, but its judgments still need
 human validation. This small pilot used one model, one document family and
 handpicked excerpts. It did not test how well a model finds its own sources.
 
-## Try next
+## Run the pilot again
 
-Choose one external error in `cases.json`. Compare its three explanations
-in `scores.csv` with the reference reason before looking at the audit.
-Record your own decisions in a copy of `audit_scores.csv`, then change the
-review filename in `analyze.py` to see how the result changes.
+Check the input hashes and build the 72 requests offline first.
+
+```sh
+python studies/external_sources/run.py --check
+```
+
+For fresh answers, start Ollama locally. Download Qwen3 8B once, then try
+one request before running the full study.
+
+```sh
+ollama pull qwen3:8b
+python studies/external_sources/run.py --limit 1
+python studies/external_sources/run.py
+```
+
+The runner uses `http://127.0.0.1:11434` by default. For the original pilot's
+port, add `--endpoint http://127.0.0.1:11435`. Each invocation creates its
+own ignored folder under `studies/external_sources/runs/`. The limit counts
+requests in the original shuffled order, so a small run can omit conditions.
+Use the full run for comparisons.
+
+To test a new example, copy a case in `cases.json`, give it a unique ID and
+update the text and reference answer. You can also edit `source_packets.json`.
+The runner warns when the hashes change and saves a snapshot of your inputs
+and their actual hashes with each run. Use `--run` below to analyze that
+snapshot. Restore the original inputs before analyzing the published scores.
+
+## Review fresh explanations
+
+Open the new run's `audit_scores.csv`. For each blank
+`gold_matched_diagnosis`, compare the explanation with the reference reason.
+Enter `True` if it identifies the planted issue, otherwise `False`. Leave the
+pre-filled values alone. Only localized flags on cases with planted errors
+qualify. The table shows pending decisions until you finish each group.
+The template includes condition names, so hide that column before reviewing
+if you want to avoid seeing them.
+
+Replace `RUN_ID` with the folder name printed by the runner.
+
+```sh
+python studies/external_sources/analyze.py --run studies/external_sources/runs/RUN_ID
+```
+
+For a follow-up, ask two students to review separate copies of the same
+run, then compare which explanations they disagreed on.

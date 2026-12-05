@@ -26,23 +26,16 @@
       42,
       43,
       44
-    ],
-    "pilot_seeds": [
-      42
     ]
   },
   "runtime": {
-    "dtype": "bfloat16",
-    "persistent_storage_confirmed": true,
-    "autostop_reviewed": true,
     "max_memory": {
       "0": "26GiB",
       "cpu": "64GiB"
     },
     "device": "cuda",
     "attention": "sdpa",
-    "cpu_threads": 6,
-    "bf16_mode": "software_supported_v100"
+    "cpu_threads": 6
   },
   "judge": {
     "model": "gpt-6.1-sol",
@@ -51,9 +44,7 @@
     "max_budget_usd": 30.0,
     "input_per_million_usd": 2.0,
     "output_per_million_usd": 10.0,
-    "max_attempts": 3,
     "timeout_seconds": 180,
-    "control_min_agreement": 0.9,
     "cached_input_per_million_usd": 0.1,
     "cache_write_30m_per_million_usd": 2.5,
     "cache_write_12h_per_million_usd": 5.0
@@ -61,15 +52,9 @@
   "analysis": {
     "bootstrap_samples": 10000,
     "bootstrap_seed": 20261110,
-    "practical_effect": 0.05,
-    "expected_main_documents": 30,
-    "expected_main_cases": 180
+    "expected_main_documents": 30
   },
   "sampling_seed": 20261110,
-  "pilot": {
-    "require_complete_requests": true,
-    "model_output_failures": "score_zero"
-  },
   "prompt_version": "mandatory-four-fields-v2",
   "response_handling_version": "content-preserving-v1"
 }

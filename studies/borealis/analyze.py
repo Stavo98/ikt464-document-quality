@@ -28,23 +28,27 @@ def compare(rows, samples, seed):
     return borealis, gemma, cuts[0], cuts[-1]
 
 
-def main():
-    settings = json.loads((HERE / "config.json").read_text(encoding="utf-8"))["analysis"]
-    with (HERE / "paired_families.csv").open(encoding="utf-8", newline="") as file:
+def report(table, settings, families):
+    with table.open(encoding="utf-8", newline="") as file:
         scores = list(csv.DictReader(file))
-    with (HERE / "sources.csv").open(encoding="utf-8", newline="") as file:
-        families = {row["family_id"] for row in csv.DictReader(file)}
 
     print("Outcome           Borealis   Gemma    Difference    97.5% interval (percentage points)")
     for i, outcome in enumerate(("comprehension", "meaning_changes")):
         rows = [r for r in scores if r["endpoint"] == outcome]
-        if len(families) != settings["expected_main_documents"]:
-            raise ValueError("Source list does not match the study design")
+        if table.name == "revisions.csv" and outcome == "comprehension":
+            continue
         if len(rows) != len(families) or {r["family_id"] for r in rows} != families:
             raise ValueError(f"Expected one {outcome} score pair for each document family")
+        if len(families) != settings["expected_main_documents"]:
+            b, g = (fmean(float(r[m]) for r in rows) for m in ("borealis", "gemma"))
+            print(f"{outcome:<17} {b:7.2%} {g:8.2%} {100*(b-g):9.2f} pp    subset only")
+            continue
         b, g, low, high = compare(rows, settings["bootstrap_samples"], settings["bootstrap_seed"] + i)
         print(f"{outcome:<17} {b:7.2%} {g:8.2%} {100*(b-g):9.2f} pp    [{100*low:.2f}, {100*high:.2f}]")
 
 
 if __name__ == "__main__":
-    main()
+    settings = json.loads((HERE / "config.json").read_text(encoding="utf-8"))["analysis"]
+    with (HERE / "sources.csv").open(encoding="utf-8", newline="") as file:
+        families = {row["family_id"] for row in csv.DictReader(file)}
+    report(HERE / "paired_families.csv", settings, families)
