@@ -1,0 +1,25 @@
+{
+  "fixed_before_inference_utc": "2026-11-05T12:35:06.107905+00:00",
+  "hypothesis": "Relevant sources increase localized defect recall more for external-required than internal-visible defects.",
+  "primary_contrast": "(external relevant - external none) - (internal relevant - internal none)",
+  "source_specificity_contrast": "Same difference-in-differences using background instead of none.",
+  "conditions": [
+    "no_sources",
+    "background_sources",
+    "relevant_sources"
+  ],
+  "seed": 20261105,
+  "cases_sha256": "df2ee1a31132ab2df5a510ac4ba88cf173ed69ee2d455f932535d06d771e0ee6",
+  "packets_sha256": "14307f72a2786a23e7825a1846591bed96df8804e01357d9ac4dd28b6a2c9553",
+  "source_packet_words": {
+    "no_sources": 0,
+    "background_sources": 2285,
+    "relevant_sources": 2267
+  },
+  "scope": "Controlled added sentences on real NASA5006A A/B excerpts, not unmodified full-PDF error discovery.",
+  "comments": "Identical neutral comment; original defect-revealing repository comments excluded.",
+  "source_selection": "Curated shared source pages; this tests use of evidence, not automatic retrieval.",
+  "primary_score": "Error verdict with location B2 (external) or B1/B2 (internal) and a quote found in that line.",
+  "uncertainty": "cannot_verify is a non-detection, reported separately, not an assertion that the model invented a false fact.",
+  "clean_controls": "Any error verdict on a clean case is a false alarm."
+}

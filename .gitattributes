@@ -1,0 +1,4 @@
+# Preserve the exact bytes hashed by the pilot protocol.
+studies/external_sources/cases.json -text whitespace=cr-at-eol
+studies/external_sources/source_packets.json -text whitespace=cr-at-eol
+*.sh text eol=lf

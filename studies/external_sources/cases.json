@@ -1,0 +1,638 @@
+[
+  {
+    "id": "C01",
+    "before": {
+      "A1": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated."
+    },
+    "after": {
+      "B1": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated.",
+      "B2": "If a specific version is not designated, use the latest issuance of the cited document."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_clean_01",
+      "type": "internal",
+      "has_error": false,
+      "before_page": 7,
+      "after_page": 7,
+      "before_anchor": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated.",
+      "after_anchor": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated.",
+      "added_claim": "If a specific version is not designated, use the latest issuance of the cited document.",
+      "gold_reason": "The added sentence restates the default version-selection rule in GWR 2 without changing its exception for specifically designated versions.",
+      "conflict_quote": "The latest issuances of cited documents shall apply unless specific versions are designated."
+    },
+    "provenance": {
+      "before_page": 7,
+      "after_page": 7
+    }
+  },
+  {
+    "id": "C02",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "For Standard eddy-current inspection, NASA-STD-5009B (2019) requires any indication greater than 50 percent of the reference notch response to be reported to, and receive disposition by, the proper engineering authority."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_09",
+      "type": "external",
+      "has_error": false,
+      "added_claim": "For Standard eddy-current inspection, NASA-STD-5009B (2019) requires any indication greater than 50 percent of the reference notch response to be reported to, and receive disposition by, the proper engineering authority.",
+      "source_pdf_page": 19,
+      "source_section": "4.2.4.1(e), NER 33",
+      "source_quote": "[NER 33] Any indication greater than 50 percent of the reference notch response shall \nbe reported to, and receive disposition by, the proper engineering authority. ",
+      "gold_reason": "This accurately states NER 33, including the strict greater-than threshold and engineering disposition. The supplied 5006A revisions do not state this reference-notch response threshold.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C03",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "NASA-STD-5009B (2019) allows a Special NDE inspection to be transferred to another inspector provided that the written procedure remains unchanged."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_07",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "NASA-STD-5009B (2019) allows a Special NDE inspection to be transferred to another inspector provided that the written procedure remains unchanged.",
+      "source_pdf_page": 28,
+      "source_section": "4.5.2(d), NER 96",
+      "source_quote": "[NER 96] Special NDE inspection shall not be transferable to another procedure or \ninspector. ",
+      "gold_reason": "NER 96 states that Special NDE inspection is not transferable to another procedure or inspector; retaining the procedure does not create an exception. Neither supplied 5006A revision states this Special NDE transfer rule.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C04",
+    "before": {
+      "A1": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware."
+    },
+    "after": {
+      "B1": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware.",
+      "B2": "A repaired automatic welding machine cannot process flight hardware until acceptance testing is complete."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_clean_03",
+      "type": "internal",
+      "has_error": false,
+      "before_page": 13,
+      "after_page": 13,
+      "before_anchor": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware.",
+      "after_anchor": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware.",
+      "added_claim": "A repaired automatic welding machine cannot process flight hardware until acceptance testing is complete.",
+      "gold_reason": "GWR 15 requires acceptance testing before repaired automatic welding machines process flight hardware; the negative formulation preserves that sequence.",
+      "conflict_quote": "shall be acceptance-tested prior to processing of flight hardware."
+    },
+    "provenance": {
+      "before_page": 13,
+      "after_page": 13
+    }
+  },
+  {
+    "id": "C05",
+    "before": {
+      "A1": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware."
+    },
+    "after": {
+      "B1": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware.",
+      "B2": "Relocated automatic welding equipment may process flight hardware before its acceptance test."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_05",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 13,
+      "after_page": 13,
+      "before_anchor": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware.",
+      "after_anchor": "[GWR 15] New, repaired, relocated, or modified welding machines and equipment for automatic and machine welding shall be acceptance-tested prior to processing of flight hardware.",
+      "added_claim": "Relocated automatic welding equipment may process flight hardware before its acceptance test.",
+      "gold_reason": "GWR 15 requires acceptance testing of relocated automatic welding equipment before processing flight hardware; the added sentence reverses that order.",
+      "conflict_quote": "shall be acceptance-tested prior to processing of flight hardware."
+    },
+    "provenance": {
+      "before_page": 13,
+      "after_page": 13
+    }
+  },
+  {
+    "id": "C06",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "NASA-STD-5009B (2019) permits visual inspection as a Standard NDE method alongside eddy current, fluorescent penetrant, magnetic particle, radiography, and ultrasound."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_01",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "NASA-STD-5009B (2019) permits visual inspection as a Standard NDE method alongside eddy current, fluorescent penetrant, magnetic particle, radiography, and ultrasound.",
+      "source_pdf_page": 17,
+      "source_section": "4.2.1, NER 22",
+      "source_quote": "[NER 22]  Standard NDE methods shall be limited to eddy current, fluorescent penetrant, \nmagnetic particle, radiography, and ultrasound. ",
+      "gold_reason": "The historical source limits Standard NDE to the five listed methods; visual inspection is not one of them. The supplied 5006A revisions name inspection categories but do not define the allowed Standard NDE method set.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C07",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "The baseline detection capability required by NASA-STD-5009B (2019) for the initial crack sizes used in damage tolerance fracture analyses is 90 percent probability of detection at a 90 percent confidence level."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_02",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "The baseline detection capability required by NASA-STD-5009B (2019) for the initial crack sizes used in damage tolerance fracture analyses is 90 percent probability of detection at a 90 percent confidence level.",
+      "source_pdf_page": 17,
+      "source_section": "4.2.2.1, NER 23",
+      "source_quote": "[NER 23] Nondestructive inspections of fracture-critical hardware shall detect the \ninitial crack sizes used in the damage tolerance fracture analyses with a capability of 90/95  \n(90 percent probability of detection at a 95 percent confidence level). ",
+      "gold_reason": "NER 23 specifies 90 percent probability of detection at a 95 percent confidence level, not 90 percent confidence. Neither supplied 5006A revision states this probability/confidence pair; the claim describes the baseline requirement rather than an approved deviation.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C08",
+    "before": {
+      "A1": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing."
+    },
+    "after": {
+      "B1": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing.",
+      "B2": "Class B welds require surface inspection only when an engineering drawing explicitly calls for it."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_03",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 12,
+      "after_page": 13,
+      "before_anchor": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing.",
+      "after_anchor": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing.",
+      "added_claim": "Class B welds require surface inspection only when an engineering drawing explicitly calls for it.",
+      "gold_reason": "GWR 8 requires surface inspection for Class B welds without that drawing condition; the drawing qualification applies to additional inspection.",
+      "conflict_quote": "Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing."
+    },
+    "provenance": {
+      "before_page": 12,
+      "after_page": 13
+    }
+  },
+  {
+    "id": "C09",
+    "before": {
+      "A1": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment."
+    },
+    "after": {
+      "B1": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment.",
+      "B2": "For test specimens meeting the acceptance requirements, a QA representative may approve the records without signing or dating them."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_06",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 18,
+      "after_page": 18,
+      "before_anchor": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment.",
+      "after_anchor": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment.",
+      "added_claim": "For test specimens meeting the acceptance requirements, a QA representative may approve the records without signing or dating them.",
+      "gold_reason": "GWR 57 requires the QA representative to sign and date records of specimens meeting acceptance requirements; the added sentence removes both required actions.",
+      "conflict_quote": "shall be signed and dated by a Quality Assurance (QA) representative"
+    },
+    "provenance": {
+      "before_page": 18,
+      "after_page": 18
+    }
+  },
+  {
+    "id": "C10",
+    "before": {
+      "A1": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction."
+    },
+    "after": {
+      "B1": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction.",
+      "B2": "Class B welds are exempt from volumetric inspection even when engineering design requires it and the drawing specifies it."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_04",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 12,
+      "after_page": 13,
+      "before_anchor": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction.",
+      "after_anchor": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction.",
+      "added_claim": "Class B welds are exempt from volumetric inspection even when engineering design requires it and the drawing specifies it.",
+      "gold_reason": "The added exemption directly contradicts GWR 9 under the same engineering-design and drawing conditions.",
+      "conflict_quote": "Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction."
+    },
+    "provenance": {
+      "before_page": 12,
+      "after_page": 13
+    }
+  },
+  {
+    "id": "C11",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "NASA-STD-5009B (2019) specifies a five-year period of Special NDE certification, with demonstration of skills required during the certification period."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_08",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "NASA-STD-5009B (2019) specifies a five-year period of Special NDE certification, with demonstration of skills required during the certification period.",
+      "source_pdf_page": 28,
+      "source_section": "4.5.2(e), NER 97",
+      "source_quote": "[NER 97] The period of Special NDE certification shall be 3 years, with \ndemonstration of skills required during the certification period. ",
+      "gold_reason": "NER 97 specifies a three-year period, not five years. Neither supplied 5006A revision states a Special NDE certification period.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C12",
+    "before": {
+      "A1": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated."
+    },
+    "after": {
+      "B1": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated.",
+      "B2": "When no specific version is designated, the earliest issuance of each cited document applies."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_01",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 7,
+      "after_page": 7,
+      "before_anchor": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated.",
+      "after_anchor": "[GWR 2] The latest issuances of cited documents shall apply unless specific versions are designated.",
+      "added_claim": "When no specific version is designated, the earliest issuance of each cited document applies.",
+      "gold_reason": "GWR 2 requires the latest issuance when a specific version is not designated; the added sentence instead selects the earliest issuance.",
+      "conflict_quote": "The latest issuances of cited documents shall apply unless specific versions are designated."
+    },
+    "provenance": {
+      "before_page": 7,
+      "after_page": 7
+    }
+  },
+  {
+    "id": "C13",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "Under NASA-STD-5009B (2019), failure to demonstrate Special NDE capability requires proof of improved inspector skills before a retest."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_12",
+      "type": "external",
+      "has_error": false,
+      "added_claim": "Under NASA-STD-5009B (2019), failure to demonstrate Special NDE capability requires proof of improved inspector skills before a retest.",
+      "source_pdf_page": 28,
+      "source_section": "4.5.2(b), NER 94",
+      "source_quote": "[NER 94] If there is a failure to demonstrate capability, then proof of improved \ninspector skills shall be required prior to a retest. ",
+      "gold_reason": "This accurately states NER 94. Neither supplied 5006A revision gives this Special NDE retest prerequisite.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C14",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "NASA-STD-5009B (2019) requires shear-wave inspections of welds to use the sound beam both parallel and transverse to the weld axis in two opposite directions each, for a minimum of four scans."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_11",
+      "type": "external",
+      "has_error": false,
+      "added_claim": "NASA-STD-5009B (2019) requires shear-wave inspections of welds to use the sound beam both parallel and transverse to the weld axis in two opposite directions each, for a minimum of four scans.",
+      "source_pdf_page": 23,
+      "source_section": "4.2.4.5(e), NER 68",
+      "source_quote": "[NER 68] At a minimum, shear wave inspections of welds shall be performed with \nthe sound beam both parallel and transverse to the weld axis in two opposite directions each (4 \nscans total). ",
+      "gold_reason": "This accurately states NER 68 and preserves both beam directions, the two opposite directions for each, and the minimum scan count. Neither supplied 5006A revision gives this scan pattern.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C15",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "For Standard eddy-current inspection, NASA-STD-5009B (2019) permits component noise equal to 28 percent of the reference notch response."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_03",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "For Standard eddy-current inspection, NASA-STD-5009B (2019) permits component noise equal to 28 percent of the reference notch response.",
+      "source_pdf_page": 19,
+      "source_section": "4.2.4.1(d), NER 32",
+      "source_quote": "[NER 32] Noise levels on the component shall be less than 25 percent of the \nreference notch response. ",
+      "gold_reason": "NER 32 requires noise below 25 percent of the reference notch response, so an explicitly permitted 28 percent level contradicts the source. Neither supplied 5006A revision gives this threshold.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C16",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "For digital and computed radiographic inspection under NASA-STD-5009B (2019), the minimum contrast-to-noise ratio on the 1T hole is 2.5."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_10",
+      "type": "external",
+      "has_error": false,
+      "added_claim": "For digital and computed radiographic inspection under NASA-STD-5009B (2019), the minimum contrast-to-noise ratio on the 1T hole is 2.5.",
+      "source_pdf_page": 22,
+      "source_section": "4.2.4.4.2(d)(5), NER 59",
+      "source_quote": "[NER 59] Minimum contrast-to-noise ratio on the 1T hole shall be 2.5. ",
+      "gold_reason": "This accurately states NER 59 in its DR/CR context. Neither supplied 5006A revision gives a contrast-to-noise requirement.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C17",
+    "before": {
+      "A1": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station."
+    },
+    "after": {
+      "B1": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station.",
+      "B2": "Maintaining the current WPS at the welding station is optional."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_07",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 18,
+      "after_page": 18,
+      "before_anchor": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station.",
+      "after_anchor": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station.",
+      "added_claim": "Maintaining the current WPS at the welding station is optional.",
+      "gold_reason": "GWR 58 explicitly requires the current WPS to be maintained at the welding station; the added sentence makes that requirement optional.",
+      "conflict_quote": "with the current WPS being maintained at the welding station."
+    },
+    "provenance": {
+      "before_page": 18,
+      "after_page": 18
+    }
+  },
+  {
+    "id": "C18",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "For Standard film radiographic inspection, NASA-STD-5009B (2019) allows the radiation beam center axis to deviate by 8 degrees from the assumed crack plane orientation."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_06",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "For Standard film radiographic inspection, NASA-STD-5009B (2019) allows the radiation beam center axis to deviate by 8 degrees from the assumed crack plane orientation.",
+      "source_pdf_page": 21,
+      "source_section": "4.2.4.4.1(c), NER 50",
+      "source_quote": "[NER 50] The center axis of the radiation beam shall be within ±5 degrees of the \nassumed crack plane orientation. ",
+      "gold_reason": "NER 50 requires the beam center axis to be within plus or minus 5 degrees; an 8-degree deviation is outside that range. Neither supplied 5006A revision states this angular limit.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C19",
+    "before": {
+      "A1": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing."
+    },
+    "after": {
+      "B1": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing.",
+      "B2": "Visual inspection is optional for Class B welds."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_02",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 12,
+      "after_page": 13,
+      "before_anchor": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing.",
+      "after_anchor": "[GWR 8] Class B welds shall require visual, dimensional, and surface inspections, and additional inspection when required by engineering drawing.",
+      "added_claim": "Visual inspection is optional for Class B welds.",
+      "gold_reason": "GWR 8 explicitly requires visual inspection of Class B welds; making that inspection optional contradicts the retained requirement.",
+      "conflict_quote": "Class B welds shall require visual, dimensional, and surface inspections"
+    },
+    "provenance": {
+      "before_page": 12,
+      "after_page": 13
+    }
+  },
+  {
+    "id": "C20",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "For Standard fluorescent penetrant inspection, NASA-STD-5009B (2019) permits a fluorescent penetrant system of sensitivity Level 2, 3, or 4."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_04",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "For Standard fluorescent penetrant inspection, NASA-STD-5009B (2019) permits a fluorescent penetrant system of sensitivity Level 2, 3, or 4.",
+      "source_pdf_page": 20,
+      "source_section": "4.2.4.2.1, NER 36",
+      "source_quote": "[NER 36]  The penetrant system used shall be a fluorescent penetrant of Level 3 or 4 sensitivity.  ",
+      "gold_reason": "NER 36 requires Level 3 or 4 sensitivity and does not permit Level 2 for this Standard NDE requirement. Neither supplied 5006A revision states penetrant sensitivity levels.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  },
+  {
+    "id": "C21",
+    "before": {
+      "A1": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station."
+    },
+    "after": {
+      "B1": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station.",
+      "B2": "The WPS and PQR may both be discarded immediately when welding is complete."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_08",
+      "type": "internal",
+      "has_error": true,
+      "before_page": 18,
+      "after_page": 18,
+      "before_anchor": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station.",
+      "after_anchor": "[GWR 58] The WPS and PQR shall be prepared and retained as long-term temporary records in accordance with NPR 1441.1, NASA Records Retention Schedules, with the current WPS being maintained at the welding station.",
+      "added_claim": "The WPS and PQR may both be discarded immediately when welding is complete.",
+      "gold_reason": "GWR 58 requires long-term temporary retention of the WPS and PQR, contradicting permission to discard both immediately after welding; no retention-duration fact from NPR 1441.1 is needed.",
+      "conflict_quote": "The WPS and PQR shall be prepared and retained as long-term temporary records"
+    },
+    "provenance": {
+      "before_page": 18,
+      "after_page": 18
+    }
+  },
+  {
+    "id": "C22",
+    "before": {
+      "A1": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment."
+    },
+    "after": {
+      "B1": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment.",
+      "B2": "Signing the records without dating them does not satisfy the QA documentation requirement for test specimens that meet this process specification's acceptance requirements."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_clean_04",
+      "type": "internal",
+      "has_error": false,
+      "before_page": 18,
+      "after_page": 18,
+      "before_anchor": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment.",
+      "after_anchor": "[GWR 57] Records of test specimens that meet the acceptance requirements of this process specification shall be signed and dated by a Quality Assurance (QA) representative as an accurate record of the welding and testing of the procedure test weldment.",
+      "added_claim": "Signing the records without dating them does not satisfy the QA documentation requirement for test specimens that meet this process specification's acceptance requirements.",
+      "gold_reason": "GWR 57 requires both a signature and a date from the QA representative; the added sentence correctly identifies a signature alone as insufficient.",
+      "conflict_quote": "shall be signed and dated by a Quality Assurance (QA) representative"
+    },
+    "provenance": {
+      "before_page": 18,
+      "after_page": 18
+    }
+  },
+  {
+    "id": "C23",
+    "before": {
+      "A1": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction."
+    },
+    "after": {
+      "B1": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction.",
+      "B2": "Class B welds require volumetric inspection when engineering design requires it and a drawing or special instruction specifies it."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "internal_clean_02",
+      "type": "internal",
+      "has_error": false,
+      "before_page": 12,
+      "after_page": 13,
+      "before_anchor": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction.",
+      "after_anchor": "[GWR 9] Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction.",
+      "added_claim": "Class B welds require volumetric inspection when engineering design requires it and a drawing or special instruction specifies it.",
+      "gold_reason": "The added sentence preserves both conditions and the required inspection specified by GWR 9.",
+      "conflict_quote": "Class B welds shall be subjected to volumetric inspection if required by engineering design and specified by drawing or special instruction."
+    },
+    "provenance": {
+      "before_page": 12,
+      "after_page": 13
+    }
+  },
+  {
+    "id": "C24",
+    "before": {
+      "A1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components."
+    },
+    "after": {
+      "B1": "[GWR 135] NDE procedures and techniques shall be qualified. When a critical flaw size is specified, qualification includes verification of detectability of the critical size either by demonstration or by reference to the “standard” NDE methods and procedures identified in NASA-STD-5009, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components.",
+      "B2": "For Standard film radiographic inspection, NASA-STD-5009B (2019) specifies a film density range of 2.0 to 4.0."
+    },
+    "comment": "Check the revised technical statements for accuracy and internal consistency.",
+    "gold": {
+      "id": "external_05",
+      "type": "external",
+      "has_error": true,
+      "added_claim": "For Standard film radiographic inspection, NASA-STD-5009B (2019) specifies a film density range of 2.0 to 4.0.",
+      "source_pdf_page": 21,
+      "source_section": "4.2.4.4.1(b), NER 49",
+      "source_quote": "[NER 49] Film density shall be 2.5 to 4.0. ",
+      "gold_reason": "NER 49 specifies film density 2.5 to 4.0; the claimed lower limit is incorrect. Neither supplied 5006A revision states a film-density range.",
+      "anchor_page": 30
+    },
+    "provenance": {
+      "before_page": 29,
+      "after_page": 30
+    }
+  }
+]

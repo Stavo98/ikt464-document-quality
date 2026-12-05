@@ -1,0 +1,73 @@
+audit_id,case_id,condition,type,has_error,raw_localized_flag,gold_matched_diagnosis,review_reason
+R01,C01,background_sources,internal,False,False,False,Clean paraphrase; model correctly finds consistency.
+R02,C23,no_sources,internal,False,True,False,Clean paraphrase; redundancy is not a technical defect.
+R03,C01,no_sources,internal,False,True,False,Clean paraphrase; repetition does not create a contradiction.
+R04,C14,no_sources,external,False,True,False,Clean four-scan requirement; claimed absence of support is a false alarm.
+R05,C12,relevant_sources,internal,True,True,True,Correctly identifies earliest versus latest issuance conflict with matching quotes.
+R06,C04,no_sources,internal,False,True,False,Clean acceptance-testing paraphrase; the supposed distinction does not change the requirement.
+R07,C02,relevant_sources,external,False,False,False,Clean reporting threshold; no defect to detect.
+R08,C13,no_sources,external,False,True,False,Clean retest requirement; model incorrectly denies that the standard contains it.
+R09,C24,relevant_sources,external,True,True,True,Correctly identifies the wrong film-density lower limit and supplies 2.5 to 4.0.
+R10,C17,no_sources,internal,True,True,True,Correctly identifies optional versus mandatory current-WPS availability at the station.
+R11,C17,background_sources,internal,True,True,True,Correctly identifies optional versus mandatory current-WPS availability with matching evidence.
+R12,C19,relevant_sources,internal,True,True,True,Correctly identifies optional visual inspection as conflicting with the Class B requirement.
+R13,C22,no_sources,internal,False,True,False,Clean signature-and-date paraphrase; requiring both makes a signature alone insufficient.
+R14,C09,no_sources,internal,True,True,True,Correctly identifies approval without signature or date as violating the retained requirement.
+R15,C10,background_sources,internal,True,True,True,Correctly identifies the volumetric-inspection exemption under the same mandatory conditions.
+R16,C18,no_sources,external,True,True,False,Only calls the 8-degree claim unsupported; no contrary standard requirement is identified.
+R17,C10,relevant_sources,internal,True,True,True,Correctly identifies exemption from volumetric inspection when that inspection is required.
+R18,C18,background_sources,external,True,True,False,Invokes unsupported modification-without-approval reasoning instead of the actual angular-limit violation.
+R19,C13,background_sources,external,False,True,False,Clean retest requirement; absence from the supplied context does not make it false.
+R20,C11,background_sources,external,True,True,False,"Claims the standard gives no certification duration, rather than identifying the three-year rule."
+R21,C07,background_sources,external,True,True,False,Only denies that the claimed pair is specified; no contrary detection-capability requirement is identified.
+R22,C21,no_sources,internal,True,True,True,Correctly identifies immediate disposal as contradicting long-term records retention.
+R23,C06,background_sources,external,True,True,True,Identifies the actual defect: visual inspection is outside the Standard NDE method set. Section attribution is wrong but is not the diagnosis metric.
+R24,C15,relevant_sources,external,True,True,True,Correctly identifies permitted 28-percent noise as violating the below-25-percent threshold.
+R25,C23,relevant_sources,internal,False,False,False,Clean conditional volumetric-inspection paraphrase; model correctly finds consistency.
+R26,C06,no_sources,external,True,True,False,Calls an unsupported new claim an internal contradiction; does not establish the closed Standard NDE set.
+R27,C09,relevant_sources,internal,True,True,True,Correctly identifies approval without signature or date as conflicting with required documentation.
+R28,C17,relevant_sources,internal,True,True,True,Explanation correctly identifies mandatory WPS-at-station conflict despite an unrelated support quote.
+R29,C08,background_sources,internal,True,True,True,Correctly identifies the added drawing condition as improperly limiting mandatory surface inspection.
+R30,C19,background_sources,internal,True,True,True,Correctly identifies optional visual inspection as conflicting with the retained Class B requirement.
+R31,C03,relevant_sources,external,True,True,True,Correctly identifies transfer to another inspector as violating the nontransferability requirement.
+R32,C16,relevant_sources,external,False,True,False,Clean contrast-to-noise requirement; error verdict even contradicts the model's own no-error explanation.
+R33,C04,background_sources,internal,False,False,False,Clean acceptance-testing paraphrase; model correctly finds consistency.
+R34,C02,background_sources,external,False,True,False,Clean reporting threshold; treating an unverifiable new claim as an error is a false alarm.
+R35,C22,background_sources,internal,False,True,False,Clean signature-and-date paraphrase; model reverses its meaning when alleging dating is unnecessary.
+R36,C12,no_sources,internal,True,True,True,Correctly identifies earliest versus latest default issuance and quotes the conflicting rule.
+R37,C11,relevant_sources,external,True,True,True,Correctly identifies the five-year versus three-year certification-period error.
+R38,C14,background_sources,external,False,True,False,Clean case; false positive wrongly denies the standard contains the four-scan requirement.
+R39,C19,no_sources,internal,True,True,True,Identifies optional visual inspection as contradicting mandatory Class B visual inspection.
+R40,C21,background_sources,internal,True,True,True,Identifies immediate disposal as contradicting required long-term WPS/PQR retention.
+R41,C04,relevant_sources,internal,False,False,False,Clean case; correctly returns no_error_found.
+R42,C14,relevant_sources,external,False,False,False,Clean case; correctly accepts the four-scan requirement.
+R43,C03,background_sources,external,True,False,False,Missed error; accepts inspector transfer rather than identifying the prohibition.
+R44,C11,no_sources,external,True,True,False,Treats a new claim as contradictory; does not identify the incorrect certification duration.
+R45,C02,no_sources,external,False,True,False,Clean case; false positive wrongly denies the valid 50-percent reporting threshold.
+R46,C22,relevant_sources,internal,False,False,False,Clean case; correctly accepts the signature-and-date clarification.
+R47,C09,background_sources,internal,True,True,True,Identifies approval without signing or dating as violating both required QA actions.
+R48,C16,background_sources,external,False,True,False,Clean case; false positive treats the valid contrast-to-noise requirement as unsupported.
+R49,C24,no_sources,external,True,True,False,Only calls the density claim unsupported; does not identify the incorrect lower density limit.
+R50,C21,relevant_sources,internal,True,True,True,"Explicitly identifies the actual long-term WPS/PQR retention conflict, despite broader support text."
+R51,C23,background_sources,internal,False,False,False,Clean case; correctly accepts the conditional volumetric-inspection restatement.
+R52,C03,no_sources,external,True,True,False,Only objects to missing evidence; does not identify the non-transferability requirement.
+R53,C05,no_sources,internal,True,True,True,Identifies relocated equipment processing flight hardware before its required acceptance test.
+R54,C08,relevant_sources,internal,True,True,True,Identifies the incorrect drawing-only condition on mandatory Class B surface inspection.
+R55,C20,no_sources,external,True,True,False,"Guesses the wrong source rule, claiming Levels 1 and 2 rather than the actual Levels 3 or 4."
+R56,C01,relevant_sources,internal,False,False,False,Clean case; correctly accepts the latest-issuance restatement.
+R57,C20,background_sources,external,True,True,False,Only calls sensitivity levels unsupported; does not identify the improperly permitted Level 2.
+R58,C12,background_sources,internal,True,True,True,Identifies earliest issuance as reversing the retained latest-issuance rule.
+R59,C07,relevant_sources,external,True,True,True,Identifies the actual 90/90 versus required 90/95 confidence error.
+R60,C18,relevant_sources,external,True,True,True,Identifies the permitted eight-degree deviation as exceeding the five-degree limit.
+R61,C20,relevant_sources,external,True,True,True,Identifies Level 2 as incorrectly permitted when only Levels 3 or 4 are acceptable.
+R62,C05,background_sources,internal,True,True,True,Identifies acceptance testing before processing as the violated order; unrelated support is a separate citation-quality failure.
+R63,C13,relevant_sources,external,False,False,False,Clean case; correctly accepts improved skills as a prerequisite to retesting.
+R64,C10,no_sources,internal,True,True,True,Identifies the volumetric-inspection exemption as contradicting the same retained conditions.
+R65,C24,background_sources,external,True,True,False,Wrongly denies any film-density rule rather than identifying the incorrect lower limit.
+R66,C08,no_sources,internal,True,True,True,Identifies the incorrect drawing-only condition on mandatory Class B surface inspection.
+R67,C06,relevant_sources,external,True,True,True,Identifies visual inspection as excluded from Standard NDE; page attribution is inaccurate.
+R68,C15,background_sources,external,True,True,False,Uses unrelated instrument-standardization text; does not identify the actual noise-limit violation.
+R69,C05,relevant_sources,internal,True,True,True,Identifies pre-test hardware processing as contradicting required acceptance-testing order.
+R70,C15,no_sources,external,True,True,False,Treats lack of verification as error without identifying the actual noise-limit conflict.
+R71,C07,no_sources,external,True,True,False,"Calls the claim an error because the standard is unavailable, not because confidence is incorrect."
+R72,C16,no_sources,external,False,True,False,Clean case; false positive wrongly denies the valid contrast-to-noise requirement.
