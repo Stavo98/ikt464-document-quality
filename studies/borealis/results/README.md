@@ -24,7 +24,35 @@ The first two rows use the same saved answers. The original rules scored malform
 
 With a label alone, Borealis missed 69 changes. Requesting an explanation recovered 53 of them at the cost of three false alarms. Gemma detected one additional change but introduced 12 false alarms, all on paraphrases. Both models produced their label first, so the experiment measures the effect of requesting an explanation. It cannot show that writing the explanation caused better reasoning.
 
-All 1,080 new answers started with a readable label. Neither model used `uncertain`. One Gemma explanation hit the 512-token cap. On `ssb-main-11-revision-1`, seed 42, it correctly flagged a change but repeated the date range 1996–2010. The actual edit raised the follow-up age from 75 to 80. Counting this response as a failure would give Gemma 246/270 (91.11%). Explanation quality was not graded.
+All 1,080 new answers started with a readable label. Neither model used `uncertain`. One Gemma explanation hit the 512-token cap. On `ssb-main-11-revision-1`, seed 42, it correctly flagged a change but repeated the date range 1996–2010. The actual edit raised the follow-up age from 75 to 80. Counting this response as a failure would give Gemma 246/270 (91.11%). The classification scores above ignore explanation quality.
+
+### Did the explanations support the labels?
+
+**Gemma more often identified the actual edit, even when both labels were right.** On the 119 matched case and seed pairs where both models detected a real meaning change, both explained it correctly 88 times, Gemma alone 20 times, Borealis alone 9 times and neither twice. Giving partial explanations credit raises Borealis from 97 to 102 and Gemma from 108 to 115 on those same pairs.
+
+Each supported decision requires a correct label and a specific, accurate account of the edit. Counts include three runs per revision.
+
+| Revision group | Borealis correct labels | Gemma correct labels | Borealis supported | Gemma supported |
+| --- | ---: | ---: | ---: | ---: |
+| Meaning changed | 119/135 | 124/135 | 97/135 | 111/135 |
+| Equivalent wording | 88/90 | 78/90 | 2/90 | 31/90 |
+| Spacing only | 44/45 | 45/45 | 20/45 | 0/45 |
+| All revisions | 251/270 | 247/270 | 119/270 | 142/270 |
+
+Of Borealis's 251 correct labels, 75 came with an incorrect explanation, 51 with a generic one and 6 with a partial one. For Gemma's 247 correct labels the counts were 44, 44 and 17. On spacing alone, 44 Gemma answers said the text or content was identical without identifying formatting. A generic answer gives little evidence about what the model noticed.
+
+These examples come from the [Norwegian responses](response_formats.csv) for seed 42 unless otherwise noted.
+
+- `ssb-main-01-revision-3` — Borealis wrote “redusert fra 28 % til 38 %” on all three runs. Gemma accurately reported the change from 28 to 38. Both chose the correct label.
+- `ssb-main-07-revision-1` — Borealis caught the explicit denial of funding by Nordisk ministerråd. Gemma said the funding source was now unspecified, losing the distinction between silence and denial.
+- `stortinget-main-13-revision-3` — Gemma identified “mistillit begge veier” and “gjensidig mistillit” as equivalent. Borealis called the passage a rewrite without identifying the phrase.
+- `stortinget-main-10-revision-2` — In all three runs, both missed the removal of “ikke” from “Det betyr at det ikke kreves anbud.” The revision makes a tender mandatory.
+
+**Review method.** The [audit](explanation_audit.csv) follows the response table in the same order and joins on `case_id`, `seed` and `model`. Three AI reviewers each assessed 30 revisions, with one rating per explanation and additional spot checks. Review packets showed the original and revised passages, reference label and reference answer. The six explanations per revision were shuffled with model, seed and predicted label hidden. Writing style could still reveal the model. These exploratory ratings have no independent human validation.
+
+Specific answers identify the changed fact or equivalent wording accurately. For spacing, identifying formatting suffices. Partial answers locate the edit but omit a key detail or contain a minor inaccuracy. Generic answers are compatible with the text but fail to locate the edit. Incorrect answers include invented edits, reversed directions and other material errors. We treated “identical” as generic for whitespace alone and literally false for changed words. Five answers identified the edit accurately but chose the wrong label.
+
+Excluding spacing, supported decisions were 99/225 for Borealis and 142/225 for Gemma. The difference was −19.11 percentage points (exploratory 97.5% interval −30.67 to −7.76). For meaning changes alone the difference was −10.37 points (−23.81 to +2.38). Each interval uses 10,000 paired bootstrap draws of documents within publisher, seed 20261111, pooling eligible responses in each draw. The intervals reflect document sampling only. The largest gap concerns paraphrase specificity. The evidence on real meaning changes alone is inconclusive.
 
 ### How to interpret the comparison
 

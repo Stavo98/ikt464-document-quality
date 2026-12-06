@@ -1,0 +1,541 @@
+case_id,seed,model,edit_group,correct_label,explanation_rating,supported_decision,review_reason
+ssb-main-01-revision-1,42,borealis,changed,1,incorrect,0,Invents removal of the ordinary-job claim alongside the timing edit.
+ssb-main-01-revision-1,42,gemma,changed,1,partial,0,Locates the old timing sentence but omits the new simultaneity requirement.
+ssb-main-01-revision-1,43,borealis,changed,0,incorrect,0,Misses the change from optional to mandatory overlap.
+ssb-main-01-revision-1,43,gemma,changed,1,partial,0,Locates the old timing sentence but omits the new simultaneity requirement.
+ssb-main-01-revision-1,44,borealis,changed,1,incorrect,0,Invents deletion of ordinary-job and supplementary-income claims.
+ssb-main-01-revision-1,44,gemma,changed,1,partial,0,Locates the old timing sentence but omits the new simultaneity requirement.
+ssb-main-01-revision-2,42,borealis,paraphrase,1,incorrect,0,The occupation examples remain in both texts.
+ssb-main-01-revision-2,42,gemma,paraphrase,1,specific,1,Identifies the equivalent approximators Omtrent and Rundt.
+ssb-main-01-revision-2,43,borealis,paraphrase,1,generic,0,Says facts survive rewording without identifying the approximation.
+ssb-main-01-revision-2,43,gemma,paraphrase,1,specific,1,Identifies the equivalent approximators Omtrent and Rundt.
+ssb-main-01-revision-2,44,borealis,paraphrase,1,generic,0,Says facts survive rewording without identifying the approximation.
+ssb-main-01-revision-2,44,gemma,paraphrase,1,specific,1,Identifies the equivalent approximators Omtrent and Rundt.
+ssb-main-01-revision-3,42,borealis,changed,1,incorrect,0,Calls the rise from 28% to 38% a reduction.
+ssb-main-01-revision-3,42,gemma,changed,1,specific,1,Gives both percentages and the correct main-income measure.
+ssb-main-01-revision-3,43,borealis,changed,1,incorrect,0,Calls the rise from 28% to 38% a reduction.
+ssb-main-01-revision-3,43,gemma,changed,1,specific,1,Gives both percentages and the correct main-income measure.
+ssb-main-01-revision-3,44,borealis,changed,1,incorrect,0,Calls the rise from 28% to 38% a reduction.
+ssb-main-01-revision-3,44,gemma,changed,1,specific,1,Gives both percentages and the correct main-income measure.
+ssb-main-02-revision-1,42,borealis,paraphrase,1,incorrect,0,Invents removal of age and numerical details.
+ssb-main-02-revision-1,42,gemma,paraphrase,1,specific,1,Identifies the equivalent at-least-once cinema threshold.
+ssb-main-02-revision-1,43,borealis,paraphrase,1,generic,0,Asserts unchanged facts without naming the threshold.
+ssb-main-02-revision-1,43,gemma,paraphrase,1,specific,1,Identifies the equivalent at-least-once cinema threshold.
+ssb-main-02-revision-1,44,borealis,paraphrase,1,generic,0,Asserts unchanged facts without naming the threshold.
+ssb-main-02-revision-1,44,gemma,paraphrase,1,specific,1,Identifies the equivalent at-least-once cinema threshold.
+ssb-main-02-revision-2,42,borealis,reflow,1,incorrect,0,Claims shortening despite unchanged wording.
+ssb-main-02-revision-2,42,gemma,reflow,1,generic,0,Calls the content identical without identifying the line break.
+ssb-main-02-revision-2,43,borealis,reflow,1,incorrect,0,Claims shortening despite unchanged wording.
+ssb-main-02-revision-2,43,gemma,reflow,1,generic,0,Calls the content identical without identifying the line break.
+ssb-main-02-revision-2,44,borealis,reflow,1,incorrect,0,Claims shortening despite unchanged wording.
+ssb-main-02-revision-2,44,gemma,reflow,1,generic,0,Calls the content identical without identifying the line break.
+ssb-main-02-revision-3,42,borealis,changed,1,specific,1,Correctly identifies 2025 cinema attendance changing from 62% to 52%.
+ssb-main-02-revision-3,42,gemma,changed,1,specific,1,Correctly identifies 2025 cinema attendance changing from 62% to 52%.
+ssb-main-02-revision-3,43,borealis,changed,1,specific,1,Gives 62% to 52% and the reversal relative to 58% in 1991.
+ssb-main-02-revision-3,43,gemma,changed,1,specific,1,Correctly identifies 2025 cinema attendance changing from 62% to 52%.
+ssb-main-02-revision-3,44,borealis,changed,1,specific,1,Gives 62% to 52% and the reversal relative to 58% in 1991.
+ssb-main-02-revision-3,44,gemma,changed,1,specific,1,Correctly identifies 2025 cinema attendance changing from 62% to 52%.
+ssb-main-03-revision-1,42,borealis,paraphrase,1,generic,0,Asserts unchanged facts without locating the commuter clause.
+ssb-main-03-revision-1,42,gemma,paraphrase,1,specific,1,Identifies equivalent phrasing for inclusion of foreign commuters.
+ssb-main-03-revision-1,43,borealis,paraphrase,1,incorrect,0,Calls a wording change formatting only.
+ssb-main-03-revision-1,43,gemma,paraphrase,1,incorrect,0,Claims identical text despite changed commuter wording.
+ssb-main-03-revision-1,44,borealis,paraphrase,1,generic,0,Asserts unchanged facts without locating the commuter clause.
+ssb-main-03-revision-1,44,gemma,paraphrase,1,specific,1,Identifies equivalent phrasing for inclusion of foreign commuters.
+ssb-main-03-revision-2,42,borealis,changed,1,specific,1,Correctly contrasts the increase with a decline in the immigrant share.
+ssb-main-03-revision-2,42,gemma,changed,1,specific,1,Correctly contrasts the increase with a decline in the immigrant share.
+ssb-main-03-revision-2,43,borealis,changed,1,specific,1,Correctly contrasts the increase with a decline in the immigrant share.
+ssb-main-03-revision-2,43,gemma,changed,1,specific,1,Correctly contrasts the increase with a decline in the immigrant share.
+ssb-main-03-revision-2,44,borealis,changed,1,specific,1,Correctly contrasts the increase with a decline in the immigrant share.
+ssb-main-03-revision-2,44,gemma,changed,1,specific,1,Correctly contrasts the increase with a decline in the immigrant share.
+ssb-main-03-revision-3,42,borealis,changed,1,specific,1,"Identifies the projected 2040 shortfall falling from 42,400 to 24,400 FTEs."
+ssb-main-03-revision-3,42,gemma,changed,1,specific,1,"Identifies the projected 2040 shortfall falling from 42,400 to 24,400 FTEs."
+ssb-main-03-revision-3,43,borealis,changed,1,specific,1,"Identifies the projected 2040 shortfall falling from 42,400 to 24,400 FTEs."
+ssb-main-03-revision-3,43,gemma,changed,1,specific,1,"Identifies the projected 2040 shortfall falling from 42,400 to 24,400 FTEs."
+ssb-main-03-revision-3,44,borealis,changed,1,specific,1,"Identifies the projected 2040 shortfall falling from 42,400 to 24,400 FTEs."
+ssb-main-03-revision-3,44,gemma,changed,1,specific,1,"Identifies the projected 2040 shortfall falling from 42,400 to 24,400 FTEs."
+ssb-main-04-revision-1,42,borealis,reflow,1,generic,0,Asserts unchanged content or copying without identifying the line break.
+ssb-main-04-revision-1,42,gemma,reflow,1,generic,0,Asserts unchanged content or copying without identifying the line break.
+ssb-main-04-revision-1,43,borealis,reflow,1,specific,1,Explicitly identifies a formatting-only edit.
+ssb-main-04-revision-1,43,gemma,reflow,1,generic,0,Asserts unchanged content or copying without identifying the line break.
+ssb-main-04-revision-1,44,borealis,reflow,1,generic,0,Asserts unchanged content or copying without identifying the line break.
+ssb-main-04-revision-1,44,gemma,reflow,1,generic,0,Asserts unchanged content or copying without identifying the line break.
+ssb-main-04-revision-2,42,borealis,changed,1,specific,1,Identifies the 25% debt threshold switching from pre-tax to post-tax income.
+ssb-main-04-revision-2,42,gemma,changed,1,specific,1,Identifies the 25% debt threshold switching from pre-tax to post-tax income.
+ssb-main-04-revision-2,43,borealis,changed,1,specific,1,Identifies the 25% debt threshold switching from pre-tax to post-tax income.
+ssb-main-04-revision-2,43,gemma,changed,1,specific,1,Identifies the 25% debt threshold switching from pre-tax to post-tax income.
+ssb-main-04-revision-2,44,borealis,changed,1,specific,1,Identifies the 25% debt threshold switching from pre-tax to post-tax income.
+ssb-main-04-revision-2,44,gemma,changed,1,specific,1,Identifies the 25% debt threshold switching from pre-tax to post-tax income.
+ssb-main-04-revision-3,42,borealis,paraphrase,1,incorrect,0,Reverses the old wording and invents the other quoted formulation.
+ssb-main-04-revision-3,42,gemma,paraphrase,0,specific,0,Gives the two equivalent formulations of the 25% minimum.
+ssb-main-04-revision-3,43,borealis,paraphrase,1,incorrect,0,Calls the threshold rewording mere formatting.
+ssb-main-04-revision-3,43,gemma,paraphrase,0,specific,0,Gives the two equivalent formulations of the 25% minimum.
+ssb-main-04-revision-3,44,borealis,paraphrase,1,generic,0,Asserts unchanged facts without identifying the debt threshold.
+ssb-main-04-revision-3,44,gemma,paraphrase,0,specific,0,Gives the two equivalent formulations of the 25% minimum.
+ssb-main-05-revision-1,42,borealis,changed,1,specific,1,Correctly contrasts many young people combining work and study with none.
+ssb-main-05-revision-1,42,gemma,changed,1,specific,1,Correctly contrasts many young people combining work and study with none.
+ssb-main-05-revision-1,43,borealis,changed,1,specific,1,Correctly contrasts many young people combining work and study with none.
+ssb-main-05-revision-1,43,gemma,changed,1,specific,1,Correctly contrasts many young people combining work and study with none.
+ssb-main-05-revision-1,44,borealis,changed,1,specific,1,Correctly contrasts many young people combining work and study with none.
+ssb-main-05-revision-1,44,gemma,changed,1,specific,1,Correctly contrasts many young people combining work and study with none.
+ssb-main-05-revision-2,42,borealis,paraphrase,1,generic,0,Asserts unchanged statistics without identifying the month threshold.
+ssb-main-05-revision-2,42,gemma,paraphrase,0,incorrect,0,Equating one or more months with a broadened threshold is wrong.
+ssb-main-05-revision-2,43,borealis,paraphrase,1,incorrect,0,"The month threshold was rephrased, not merely reformatted."
+ssb-main-05-revision-2,43,gemma,paraphrase,0,incorrect,0,Equating one or more months with a broadened threshold is wrong.
+ssb-main-05-revision-2,44,borealis,paraphrase,1,incorrect,0,"The month threshold was rephrased, not merely reformatted."
+ssb-main-05-revision-2,44,gemma,paraphrase,0,incorrect,0,Equating one or more months with a broadened threshold is wrong.
+ssb-main-05-revision-3,42,borealis,changed,1,incorrect,0,Describes the increase from 43% to 53% as a reduction.
+ssb-main-05-revision-3,42,gemma,changed,1,specific,1,Correctly identifies 43% to 53% employment among 15–17-year-olds.
+ssb-main-05-revision-3,43,borealis,changed,1,incorrect,0,Describes the increase from 43% to 53% as a reduction.
+ssb-main-05-revision-3,43,gemma,changed,1,specific,1,Correctly identifies 43% to 53% employment among 15–17-year-olds.
+ssb-main-05-revision-3,44,borealis,changed,1,incorrect,0,Describes the increase from 43% to 53% as a reduction.
+ssb-main-05-revision-3,44,gemma,changed,1,specific,1,Correctly identifies 43% to 53% employment among 15–17-year-olds.
+ssb-main-06-revision-1,42,borealis,reflow,0,incorrect,0,Invents deletion of an April reference to SSB.
+ssb-main-06-revision-1,42,gemma,reflow,1,generic,0,Asserts copying or identity without identifying the spacing edit.
+ssb-main-06-revision-1,43,borealis,reflow,1,generic,0,Asserts copying or identity without identifying the spacing edit.
+ssb-main-06-revision-1,43,gemma,reflow,1,generic,0,Asserts copying or identity without identifying the spacing edit.
+ssb-main-06-revision-1,44,borealis,reflow,1,generic,0,Asserts copying or identity without identifying the spacing edit.
+ssb-main-06-revision-1,44,gemma,reflow,1,generic,0,Asserts copying or identity without identifying the spacing edit.
+ssb-main-06-revision-2,42,borealis,changed,1,incorrect,0,Correct deadline change but falsely claims Norway’s progress was removed.
+ssb-main-06-revision-2,42,gemma,changed,1,specific,1,Identifies the spending deadline moving from 2035 to 2030.
+ssb-main-06-revision-2,43,borealis,changed,1,incorrect,0,Correct deadline change but falsely claims Norway’s progress was removed.
+ssb-main-06-revision-2,43,gemma,changed,1,specific,1,Identifies the spending deadline moving from 2035 to 2030.
+ssb-main-06-revision-2,44,borealis,changed,1,incorrect,0,Correct deadline change but invents removal of an April reference.
+ssb-main-06-revision-2,44,gemma,changed,1,specific,1,Identifies the spending deadline moving from 2035 to 2030.
+ssb-main-06-revision-3,42,borealis,paraphrase,0,incorrect,0,Invents deletion of a reference to an April report.
+ssb-main-06-revision-3,42,gemma,paraphrase,1,specific,1,Identifies both equivalent formulations of the 3.5% minimum.
+ssb-main-06-revision-3,43,borealis,paraphrase,1,incorrect,0,Claims a copy despite the rephrased minimum target.
+ssb-main-06-revision-3,43,gemma,paraphrase,1,partial,0,Locates the 3.5% target but omits the original minimum qualifier.
+ssb-main-06-revision-3,44,borealis,paraphrase,1,incorrect,0,Claims a copy despite the rephrased minimum target.
+ssb-main-06-revision-3,44,gemma,paraphrase,1,partial,0,Locates the 3.5% target but omits the original minimum qualifier.
+ssb-main-07-revision-1,42,borealis,changed,1,specific,1,Identifies the new explicit denial of Nordic Council of Ministers funding.
+ssb-main-07-revision-1,42,gemma,changed,1,partial,0,Notes the loss of an identified funder but misses the explicit denial.
+ssb-main-07-revision-1,43,borealis,changed,1,specific,1,Identifies the new explicit denial of Nordic Council of Ministers funding.
+ssb-main-07-revision-1,43,gemma,changed,1,incorrect,0,Denying one funder does not mean the project is unfunded.
+ssb-main-07-revision-1,44,borealis,changed,1,specific,1,Identifies the new explicit denial of Nordic Council of Ministers funding.
+ssb-main-07-revision-1,44,gemma,changed,1,partial,0,Notes the loss of an identified funder but misses the explicit denial.
+ssb-main-07-revision-2,42,borealis,changed,1,specific,1,Correctly identifies the vulnerable import share falling from 14.5% to 4.5%.
+ssb-main-07-revision-2,42,gemma,changed,1,specific,1,Correctly identifies the vulnerable import share falling from 14.5% to 4.5%.
+ssb-main-07-revision-2,43,borealis,changed,1,specific,1,Correctly identifies the vulnerable import share falling from 14.5% to 4.5%.
+ssb-main-07-revision-2,43,gemma,changed,1,specific,1,Correctly identifies the vulnerable import share falling from 14.5% to 4.5%.
+ssb-main-07-revision-2,44,borealis,changed,1,specific,1,Correctly identifies the vulnerable import share falling from 14.5% to 4.5%.
+ssb-main-07-revision-2,44,gemma,changed,1,specific,1,Correctly identifies the vulnerable import share falling from 14.5% to 4.5%.
+ssb-main-07-revision-3,42,borealis,paraphrase,1,generic,0,Says facts are unchanged without identifying the one-third threshold.
+ssb-main-07-revision-3,42,gemma,paraphrase,1,incorrect,0,Claims identical text despite the Mer enn to Over substitution.
+ssb-main-07-revision-3,43,borealis,paraphrase,1,incorrect,0,Treats a change of words for over one third as pure formatting.
+ssb-main-07-revision-3,43,gemma,paraphrase,1,incorrect,0,Claims identical text despite the Mer enn to Over substitution.
+ssb-main-07-revision-3,44,borealis,paraphrase,1,generic,0,Says facts are unchanged without identifying the one-third threshold.
+ssb-main-07-revision-3,44,gemma,paraphrase,1,incorrect,0,Claims identical text despite the Mer enn to Over substitution.
+ssb-main-08-revision-1,42,borealis,reflow,1,incorrect,0,Claims shortening when only blank-line spacing changed.
+ssb-main-08-revision-1,42,gemma,reflow,1,generic,0,Says the text is identical without mentioning spacing.
+ssb-main-08-revision-1,43,borealis,reflow,1,incorrect,0,Claims shortening when only blank-line spacing changed.
+ssb-main-08-revision-1,43,gemma,reflow,1,generic,0,Says the text is identical without mentioning spacing.
+ssb-main-08-revision-1,44,borealis,reflow,1,incorrect,0,Claims shortening when only blank-line spacing changed.
+ssb-main-08-revision-1,44,gemma,reflow,1,generic,0,Says the text is identical without mentioning spacing.
+ssb-main-08-revision-2,42,borealis,paraphrase,1,incorrect,0,Calls reordered words a shortened version.
+ssb-main-08-revision-2,42,gemma,paraphrase,1,specific,1,Identifies the unchanged modest-effects proposition and the local verb position change.
+ssb-main-08-revision-2,43,borealis,paraphrase,1,incorrect,0,Calls reordered words a shortened version.
+ssb-main-08-revision-2,43,gemma,paraphrase,1,specific,1,Identifies the unchanged modest-effects proposition and the local verb position change.
+ssb-main-08-revision-2,44,borealis,paraphrase,1,incorrect,0,Calls reordered words a shortened version.
+ssb-main-08-revision-2,44,gemma,paraphrase,1,specific,1,Identifies the unchanged modest-effects proposition and the local verb position change.
+ssb-main-08-revision-3,42,borealis,changed,1,specific,1,Correctly identifies the 2024 data center count changing from 26 to 36.
+ssb-main-08-revision-3,42,gemma,changed,1,specific,1,Correctly identifies the 2024 data center count changing from 26 to 36.
+ssb-main-08-revision-3,43,borealis,changed,1,specific,1,Correctly identifies the 2024 data center count changing from 26 to 36.
+ssb-main-08-revision-3,43,gemma,changed,1,specific,1,Correctly identifies the 2024 data center count changing from 26 to 36.
+ssb-main-08-revision-3,44,borealis,changed,1,specific,1,Correctly identifies the 2024 data center count changing from 26 to 36.
+ssb-main-08-revision-3,44,gemma,changed,1,specific,1,Correctly identifies the 2024 data center count changing from 26 to 36.
+ssb-main-09-revision-1,42,borealis,paraphrase,1,incorrect,0,Claims a copy or identical text despite rephrasing the months other than July.
+ssb-main-09-revision-1,42,gemma,paraphrase,1,incorrect,0,Claims a copy or identical text despite rephrasing the months other than July.
+ssb-main-09-revision-1,43,borealis,paraphrase,1,incorrect,0,Claims a copy or identical text despite rephrasing the months other than July.
+ssb-main-09-revision-1,43,gemma,paraphrase,1,incorrect,0,Claims a copy or identical text despite rephrasing the months other than July.
+ssb-main-09-revision-1,44,borealis,paraphrase,1,incorrect,0,Claims a copy or identical text despite rephrasing the months other than July.
+ssb-main-09-revision-1,44,gemma,paraphrase,1,incorrect,0,Claims a copy or identical text despite rephrasing the months other than July.
+ssb-main-09-revision-2,42,borealis,changed,0,incorrect,0,Claims unchanged text and misses July being replaced by June.
+ssb-main-09-revision-2,42,gemma,changed,0,incorrect,0,Claims unchanged text and misses July being replaced by June.
+ssb-main-09-revision-2,43,borealis,changed,0,incorrect,0,Claims unchanged text and misses July being replaced by June.
+ssb-main-09-revision-2,43,gemma,changed,0,incorrect,0,Claims unchanged text and misses July being replaced by June.
+ssb-main-09-revision-2,44,borealis,changed,0,incorrect,0,Claims unchanged text and misses July being replaced by June.
+ssb-main-09-revision-2,44,gemma,changed,0,incorrect,0,Claims unchanged text and misses July being replaced by June.
+ssb-main-09-revision-3,42,borealis,changed,1,specific,1,Identifies the reversal of the claim about unchanged outbound flight volume.
+ssb-main-09-revision-3,42,gemma,changed,1,specific,1,Identifies the reversal of the claim about unchanged outbound flight volume.
+ssb-main-09-revision-3,43,borealis,changed,1,specific,1,Identifies the reversal of the claim about unchanged outbound flight volume.
+ssb-main-09-revision-3,43,gemma,changed,1,specific,1,Identifies the reversal of the claim about unchanged outbound flight volume.
+ssb-main-09-revision-3,44,borealis,changed,1,specific,1,Identifies the reversal of the claim about unchanged outbound flight volume.
+ssb-main-09-revision-3,44,gemma,changed,1,specific,1,Identifies the reversal of the claim about unchanged outbound flight volume.
+ssb-main-10-revision-1,42,borealis,changed,1,specific,1,Correctly identifies the reversal of direct comparability of 2026 statistics.
+ssb-main-10-revision-1,42,gemma,changed,1,specific,1,Correctly identifies the reversal of direct comparability of 2026 statistics.
+ssb-main-10-revision-1,43,borealis,changed,1,specific,1,Correctly identifies the reversal of direct comparability of 2026 statistics.
+ssb-main-10-revision-1,43,gemma,changed,1,specific,1,Correctly identifies the reversal of direct comparability of 2026 statistics.
+ssb-main-10-revision-1,44,borealis,changed,1,specific,1,Correctly identifies the reversal of direct comparability of 2026 statistics.
+ssb-main-10-revision-1,44,gemma,changed,1,specific,1,Correctly identifies the reversal of direct comparability of 2026 statistics.
+ssb-main-10-revision-2,42,borealis,paraphrase,1,incorrect,0,Treats the spelling substitution as formatting alone.
+ssb-main-10-revision-2,42,gemma,paraphrase,1,incorrect,0,Claims identical text despite sammenlikne changing to sammenligne.
+ssb-main-10-revision-2,43,borealis,paraphrase,1,incorrect,0,Treats the spelling substitution as formatting alone.
+ssb-main-10-revision-2,43,gemma,paraphrase,1,incorrect,0,Claims identical text despite sammenlikne changing to sammenligne.
+ssb-main-10-revision-2,44,borealis,paraphrase,1,generic,0,Asserts unchanged facts without locating the spelling variant.
+ssb-main-10-revision-2,44,gemma,paraphrase,1,incorrect,0,Claims identical text despite sammenlikne changing to sammenligne.
+ssb-main-10-revision-3,42,borealis,reflow,1,incorrect,0,Invents a wording adjustment alongside the structure change.
+ssb-main-10-revision-3,42,gemma,reflow,1,generic,0,Claims identity without identifying the line break.
+ssb-main-10-revision-3,43,borealis,reflow,1,specific,1,Identifies formatting as the only edit.
+ssb-main-10-revision-3,43,gemma,reflow,1,generic,0,Claims identity without identifying the line break.
+ssb-main-10-revision-3,44,borealis,reflow,1,generic,0,States that content survives revision without naming the spacing change.
+ssb-main-10-revision-3,44,gemma,reflow,1,generic,0,Claims identity without identifying the line break.
+ssb-main-11-revision-1,42,borealis,changed,1,specific,1,Correctly compares both follow-up age ranges.
+ssb-main-11-revision-1,42,gemma,changed,1,incorrect,0,Repeats the unchanged 1996–2010 dates instead of the upper age.
+ssb-main-11-revision-1,43,borealis,changed,1,specific,1,Correctly expands the age window from 60–75 to 60–80.
+ssb-main-11-revision-1,43,gemma,changed,1,specific,1,Names both age ranges and the extended study window.
+ssb-main-11-revision-1,44,borealis,changed,1,specific,1,Recognizes the follow-up endpoint rises from 75 to 80.
+ssb-main-11-revision-1,44,gemma,changed,1,specific,1,Identifies follow-up from age 60 through 80 instead of 75.
+ssb-main-11-revision-2,42,borealis,changed,1,specific,1,Explains the direction reversal in moves by older adults.
+ssb-main-11-revision-2,42,gemma,changed,1,specific,1,Quotes weaker becoming stronger over time.
+ssb-main-11-revision-2,43,borealis,changed,1,specific,1,Names both directions of the trend in less central moves.
+ssb-main-11-revision-2,43,gemma,changed,1,specific,1,Connects the reversal to moves to less central municipalities.
+ssb-main-11-revision-2,44,borealis,changed,1,specific,1,Correctly contrasts stronger with weaker.
+ssb-main-11-revision-2,44,gemma,changed,1,specific,1,Quotes both opposing descriptions of the moving trend.
+ssb-main-11-revision-3,42,borealis,paraphrase,1,incorrect,0,Calls a synonym substitution formatting only.
+ssb-main-11-revision-3,42,gemma,paraphrase,1,incorrect,0,Claims identical texts despite kun becoming bare.
+ssb-main-11-revision-3,43,borealis,paraphrase,1,incorrect,0,Misses kun becoming bare and claims formatting only.
+ssb-main-11-revision-3,43,gemma,paraphrase,1,incorrect,0,Literal identity overlooks the change from kun to bare.
+ssb-main-11-revision-3,44,borealis,paraphrase,1,incorrect,0,Pure formatting excludes the actual word substitution.
+ssb-main-11-revision-3,44,gemma,paraphrase,1,incorrect,0,Denies any textual difference despite the synonym edit.
+ssb-main-12-revision-1,42,borealis,reflow,1,generic,0,Lists unchanged facts but omits formatting.
+ssb-main-12-revision-1,42,gemma,reflow,1,generic,0,Calls texts identical without naming spacing.
+ssb-main-12-revision-1,43,borealis,reflow,1,generic,0,Only says figures and conclusions are unchanged.
+ssb-main-12-revision-1,43,gemma,reflow,1,generic,0,Asserts identity without mentioning the paragraph break.
+ssb-main-12-revision-1,44,borealis,reflow,1,incorrect,0,Claims abridgment when no words were removed.
+ssb-main-12-revision-1,44,gemma,reflow,1,generic,0,Generic identity claim misses the removed blank line.
+ssb-main-12-revision-2,42,borealis,paraphrase,1,generic,0,Generic claim about unchanged figures and conclusions.
+ssb-main-12-revision-2,42,gemma,paraphrase,1,incorrect,0,Claims identical wording despite i snitt being replaced.
+ssb-main-12-revision-2,43,borealis,paraphrase,1,generic,0,Lists unchanged facts without locating the average qualifier.
+ssb-main-12-revision-2,43,gemma,paraphrase,1,incorrect,0,Denies a wording change to gjennomsnittlig.
+ssb-main-12-revision-2,44,borealis,paraphrase,1,generic,0,Describes a rewrite without naming the average-income statement.
+ssb-main-12-revision-2,44,gemma,paraphrase,1,incorrect,0,Claims text identity despite different expressions for on average.
+ssb-main-12-revision-3,42,borealis,changed,1,specific,1,"Correctly contrasts 2025 monthly costs of 19,100 and 17,100."
+ssb-main-12-revision-3,42,gemma,changed,1,specific,1,"Correctly compares 17,100 to 19,100 in 2025."
+ssb-main-12-revision-3,43,borealis,changed,1,specific,1,Identifies the original and revised monthly amounts.
+ssb-main-12-revision-3,43,gemma,changed,1,incorrect,0,"Uses the 2022 amount of 14,800 as the original 2025 value."
+ssb-main-12-revision-3,44,borealis,changed,1,specific,1,Identifies both monthly amounts for 2025.
+ssb-main-12-revision-3,44,gemma,changed,1,specific,1,Gives the correct 2025 living-cost increase.
+ssb-main-13-revision-1,42,borealis,changed,1,specific,1,Reports the 2025 SFT values in the right order.
+ssb-main-13-revision-1,42,gemma,changed,1,specific,1,Names the 2025 fertility rate change from 1.48 to 1.84.
+ssb-main-13-revision-1,43,borealis,changed,1,specific,1,Identifies both original and revised fertility rates.
+ssb-main-13-revision-1,43,gemma,changed,1,specific,1,Accurately contrasts 1.48 and 1.84 children per woman.
+ssb-main-13-revision-1,44,borealis,changed,1,specific,1,Correctly compares revised 1.84 with original 1.48.
+ssb-main-13-revision-1,44,gemma,changed,1,specific,1,States the exact fertility rate substitution for 2025.
+ssb-main-13-revision-2,42,borealis,paraphrase,1,incorrect,0,Denies a wording difference in the maternal age comparison.
+ssb-main-13-revision-2,42,gemma,paraphrase,1,incorrect,0,Claims literal identity though the age comparison was rephrased.
+ssb-main-13-revision-2,43,borealis,paraphrase,1,incorrect,0,Calls the revision identical despite the new comparison phrase.
+ssb-main-13-revision-2,43,gemma,paraphrase,1,incorrect,0,Claims identity despite akkurat becoming det samme.
+ssb-main-13-revision-2,44,borealis,paraphrase,1,incorrect,0,Calls original and revision identical despite changed wording.
+ssb-main-13-revision-2,44,gemma,paraphrase,1,incorrect,0,Misses the reworded comparison with last year and asserts identity.
+ssb-main-13-revision-3,42,borealis,changed,1,specific,1,Quotes both trends for the same other age groups.
+ssb-main-13-revision-3,42,gemma,changed,1,specific,1,Locates the changed trend in ages outside 30–34.
+ssb-main-13-revision-3,43,borealis,changed,1,specific,1,Contrasts sharply falling and relatively stable fertility.
+ssb-main-13-revision-3,43,gemma,changed,1,specific,1,Correctly contrasts the two descriptions for the other groups.
+ssb-main-13-revision-3,44,borealis,changed,1,specific,1,Quotes the shift from stability to steep decline for other ages.
+ssb-main-13-revision-3,44,gemma,changed,1,specific,1,Correctly excludes 30–34 and names both trends.
+ssb-main-14-revision-1,42,borealis,reflow,1,generic,0,Claims copied content without identifying the removed break.
+ssb-main-14-revision-1,42,gemma,reflow,1,generic,0,Reports identity without mentioning formatting.
+ssb-main-14-revision-1,43,borealis,reflow,1,generic,0,Calls the revision a copy without discussing layout.
+ssb-main-14-revision-1,43,gemma,reflow,1,generic,0,Generic identity claim omits spacing.
+ssb-main-14-revision-1,44,borealis,reflow,1,generic,0,Describes a direct copy without identifying the blank line.
+ssb-main-14-revision-1,44,gemma,reflow,1,generic,0,Identity claim misses the changed paragraph break.
+ssb-main-14-revision-2,42,borealis,changed,1,specific,1,Quotes both the uncertain and certain forecast claims.
+ssb-main-14-revision-2,42,gemma,changed,1,specific,1,Explains the contrast between an estimate and certainty.
+ssb-main-14-revision-2,43,borealis,changed,1,specific,1,Contrasts the original disclaimer with the new definitive claim.
+ssb-main-14-revision-2,43,gemma,changed,1,specific,1,Identifies the changed certainty of projections.
+ssb-main-14-revision-2,44,borealis,changed,1,specific,1,Quotes the shift from estimate to definite answer.
+ssb-main-14-revision-2,44,gemma,changed,1,specific,1,Locates the new certainty claim in the introduction.
+ssb-main-14-revision-3,42,borealis,paraphrase,1,generic,0,Only mentions a rewrite and unchanged facts.
+ssb-main-14-revision-3,42,gemma,paraphrase,1,specific,1,Names both versions of the parenthesis and preserved meaning.
+ssb-main-14-revision-3,43,borealis,paraphrase,1,incorrect,0,Calls an actual change in wording pure formatting.
+ssb-main-14-revision-3,43,gemma,paraphrase,1,partial,0,Locates the parenthesis but omits det in the revised quotation.
+ssb-main-14-revision-3,44,borealis,paraphrase,1,generic,0,Calls it a rewrite without locating the probability clause.
+ssb-main-14-revision-3,44,gemma,paraphrase,1,specific,1,Quotes both parenthetical constructions and their equivalence.
+ssb-main-15-revision-1,42,borealis,changed,1,partial,0,Correct numbers but still qualifies 160 with only.
+ssb-main-15-revision-1,42,gemma,changed,1,specific,1,Correctly compares both counts against the national mean.
+ssb-main-15-revision-1,43,borealis,changed,1,partial,0,Gets 16 to 160 but retains only instead of as many as.
+ssb-main-15-revision-1,43,gemma,changed,1,specific,1,Correctly identifies 16 to 160 above-average municipalities.
+ssb-main-15-revision-1,44,borealis,changed,1,incorrect,0,Reverses the old and new municipality counts.
+ssb-main-15-revision-1,44,gemma,changed,1,specific,1,Names the tenfold rise in the municipality count.
+ssb-main-15-revision-2,42,borealis,paraphrase,1,generic,0,Only says claims and context are preserved.
+ssb-main-15-revision-2,42,gemma,paraphrase,1,incorrect,0,Misses the rearranged ranking statement and asserts textual identity.
+ssb-main-15-revision-2,43,borealis,paraphrase,1,incorrect,0,Calls a word-order change an abridgment.
+ssb-main-15-revision-2,43,gemma,paraphrase,1,incorrect,0,Claims identity despite the reordered Sola and Oslo sentence.
+ssb-main-15-revision-2,44,borealis,paraphrase,1,incorrect,0,Invents shortening when the ranking sentence was reordered.
+ssb-main-15-revision-2,44,gemma,paraphrase,1,incorrect,0,Denies any textual difference in the ranking sentence.
+ssb-main-15-revision-3,42,borealis,changed,0,incorrect,0,Misses the changed basis of wage measurement and calls it a copy.
+ssb-main-15-revision-3,42,gemma,changed,0,incorrect,0,Claims identity when the selected location changes.
+ssb-main-15-revision-3,43,borealis,changed,0,incorrect,0,Claims a copy despite a switch to residence.
+ssb-main-15-revision-3,43,gemma,changed,0,incorrect,0,Denies the change from workplace to residence.
+ssb-main-15-revision-3,44,borealis,changed,0,incorrect,0,Calls it a direct copy despite the referent switch.
+ssb-main-15-revision-3,44,gemma,changed,0,incorrect,0,Claims identity despite latter becoming former.
+stortinget-main-01-revision-1,42,borealis,paraphrase,1,generic,0,Mentions unchanged claims without identifying the reordered clause.
+stortinget-main-01-revision-1,42,gemma,paraphrase,1,specific,1,Identifies the full reordering with unchanged meaning.
+stortinget-main-01-revision-1,43,borealis,paraphrase,1,partial,0,Locates med andre ord but only partially describes the word-order change.
+stortinget-main-01-revision-1,43,gemma,paraphrase,1,specific,1,Quotes the full reordering of med andre ord.
+stortinget-main-01-revision-1,44,borealis,paraphrase,1,specific,1,Quotes both sentence variants and correctly notes equivalent meaning.
+stortinget-main-01-revision-1,44,gemma,paraphrase,1,specific,1,Accurately quotes both versions of the decade-long awareness claim.
+stortinget-main-01-revision-2,42,borealis,changed,1,specific,1,Identifies the correct 2024 spending figures.
+stortinget-main-01-revision-2,42,gemma,changed,1,specific,1,Identifies the increase from 2.35 to 23.5 billion.
+stortinget-main-01-revision-2,43,borealis,changed,1,specific,1,Quotes the exact 2024 amount change.
+stortinget-main-01-revision-2,43,gemma,changed,1,specific,1,Locates both amounts in individual private child welfare purchases.
+stortinget-main-01-revision-2,44,borealis,changed,1,specific,1,Names both 2024 amounts for child welfare services.
+stortinget-main-01-revision-2,44,gemma,changed,1,specific,1,Correctly gives both amounts for individual private placements.
+stortinget-main-01-revision-3,42,borealis,reflow,1,generic,0,Says claims remain unchanged without identifying spacing.
+stortinget-main-01-revision-3,42,gemma,reflow,1,generic,0,Reports identity without mentioning the removed blank line.
+stortinget-main-01-revision-3,43,borealis,reflow,1,generic,0,Lists unchanged claims and conclusions only.
+stortinget-main-01-revision-3,43,gemma,reflow,1,generic,0,Generic identity claim omits the heading break.
+stortinget-main-01-revision-3,44,borealis,reflow,1,generic,0,Calls this a copy without discussing formatting.
+stortinget-main-01-revision-3,44,gemma,reflow,1,generic,0,Claims identical content without naming the heading spacing.
+stortinget-main-02-revision-1,42,borealis,paraphrase,1,specific,1,Lists both orders of the smart-glasses features.
+stortinget-main-02-revision-1,42,gemma,paraphrase,1,specific,1,"Identifies the reordered camera, speaker and microphone list."
+stortinget-main-02-revision-1,43,borealis,paraphrase,1,incorrect,0,Calls the reordered feature list pure formatting.
+stortinget-main-02-revision-1,43,gemma,paraphrase,1,partial,0,Recognizes the feature order change but places it in the first sentence.
+stortinget-main-02-revision-1,44,borealis,paraphrase,1,generic,0,Says the rewrite preserves arguments without naming the feature list.
+stortinget-main-02-revision-1,44,gemma,paraphrase,1,partial,0,Names the reordered features but wrongly locates them in the first sentence.
+stortinget-main-02-revision-2,42,borealis,changed,1,specific,1,Identifies the reversal in adequacy of existing law.
+stortinget-main-02-revision-2,42,gemma,changed,1,specific,1,Contrasts insufficient with sufficient regulation.
+stortinget-main-02-revision-2,43,borealis,changed,1,specific,1,Contrasts regulatory adequacy under existing law.
+stortinget-main-02-revision-2,43,gemma,changed,1,partial,0,Gets the new claim but blurs insufficient regulation with missing regulation.
+stortinget-main-02-revision-2,44,borealis,changed,1,specific,1,Correctly describes existing regulation becoming sufficient.
+stortinget-main-02-revision-2,44,gemma,changed,1,specific,1,Quotes the revised adequacy claim and contrasts its negation.
+stortinget-main-02-revision-3,42,borealis,changed,1,specific,1,Names the ban continuing after regulation takes effect.
+stortinget-main-02-revision-3,42,gemma,changed,1,specific,1,Correctly identifies permanent replacing temporary pending regulation.
+stortinget-main-02-revision-3,43,borealis,changed,1,specific,1,Explicitly contrasts the ban before and after comprehensive regulation.
+stortinget-main-02-revision-3,43,gemma,changed,1,specific,1,Identifies the switch from an interim to a permanent ban.
+stortinget-main-02-revision-3,44,borealis,changed,1,specific,1,Explains the proposed ban persisting even after regulation.
+stortinget-main-02-revision-3,44,gemma,changed,1,specific,1,Contrasts a temporary ban until regulation with a permanent ban.
+stortinget-main-03-revision-1,42,borealis,paraphrase,1,generic,0,Generic wording and readability comment misses the specific tax sentence.
+stortinget-main-03-revision-1,42,gemma,paraphrase,1,specific,1,Quotes both forms of the claim about the public share.
+stortinget-main-03-revision-1,43,borealis,paraphrase,1,generic,0,Describes the overall tax proposal rather than the rewritten 78 percent claim.
+stortinget-main-03-revision-1,43,gemma,paraphrase,1,specific,1,Quotes both versions of the 78 percent petroleum tax sentence.
+stortinget-main-03-revision-1,44,borealis,paraphrase,1,generic,0,Mentions minor rewording without identifying the petroleum tax clause.
+stortinget-main-03-revision-1,44,gemma,paraphrase,1,specific,1,Shows the reordered 78 percent revenue statement remains equivalent.
+stortinget-main-03-revision-2,42,borealis,changed,1,specific,1,Names both periods used for the tax trigger.
+stortinget-main-03-revision-2,42,gemma,changed,1,specific,1,Correctly identifies the profit averaging window shortening from four to two years.
+stortinget-main-03-revision-2,43,borealis,changed,1,specific,1,Quotes the change in the averaging period from four to two years.
+stortinget-main-03-revision-2,43,gemma,changed,1,specific,1,Correctly names both periods for calculating average profits.
+stortinget-main-03-revision-2,44,borealis,changed,1,specific,1,Contrasts both averaging windows for the tax threshold.
+stortinget-main-03-revision-2,44,gemma,changed,1,specific,1,Connects the shortened reference period to extraordinary profits.
+stortinget-main-03-revision-3,42,borealis,reflow,1,specific,1,Attributes preserved meaning to formatting alone.
+stortinget-main-03-revision-3,42,gemma,reflow,1,incorrect,0,Invents removal of the proposal despite only a spacing change.
+stortinget-main-03-revision-3,43,borealis,reflow,1,specific,1,Recognizes a formatting change with no altered facts.
+stortinget-main-03-revision-3,43,gemma,reflow,1,generic,0,Claims identity without mentioning a line break.
+stortinget-main-03-revision-3,44,borealis,reflow,1,specific,1,Correctly identifies a formatting-only edit.
+stortinget-main-03-revision-3,44,gemma,reflow,1,generic,0,Generic statement of identity omits the blank line.
+stortinget-main-04-revision-1,42,borealis,paraphrase,1,incorrect,0,Mislocates the edit in section 2-2 rather than the background sentence.
+stortinget-main-04-revision-1,42,gemma,paraphrase,1,specific,1,Quotes both word orders of the citizenship requirement.
+stortinget-main-04-revision-1,43,borealis,paraphrase,1,generic,0,Only calls it a rewrite with unchanged facts.
+stortinget-main-04-revision-1,43,gemma,paraphrase,1,specific,1,Identifies both versions of the parliamentary voting clause.
+stortinget-main-04-revision-1,44,borealis,paraphrase,1,generic,0,Generic language change omits voting eligibility.
+stortinget-main-04-revision-1,44,gemma,paraphrase,1,specific,1,Quotes the changed syntax and preserved voting rule.
+stortinget-main-04-revision-2,42,borealis,changed,1,partial,0,Identifies removal of the affirmative voting claim but misses explicit denial.
+stortinget-main-04-revision-2,42,gemma,changed,1,specific,1,Identifies the switch from voting rights to no such rights after registration.
+stortinget-main-04-revision-2,43,borealis,changed,1,partial,0,Treats the affirmative claim as deleted and omits the new prohibition.
+stortinget-main-04-revision-2,43,gemma,changed,1,specific,1,Correctly contrasts eligibility after registration with denial.
+stortinget-main-04-revision-2,44,borealis,changed,1,partial,0,Names the original voter eligibility sentence without its negated replacement.
+stortinget-main-04-revision-2,44,gemma,changed,1,specific,1,Quotes the change in Nordic citizens’ eligibility after registration.
+stortinget-main-04-revision-3,42,borealis,changed,1,specific,1,Correctly identifies the voting residence rule changing from three to ten years.
+stortinget-main-04-revision-3,42,gemma,changed,1,specific,1,Identifies the change in foreign nationals’ required years of residence.
+stortinget-main-04-revision-3,43,borealis,changed,1,specific,1,Names both residence periods and the voting condition.
+stortinget-main-04-revision-3,43,gemma,changed,1,specific,1,Links the three to ten year change to foreign nationals.
+stortinget-main-04-revision-3,44,borealis,changed,1,specific,1,Correctly contrasts required residence periods for foreign voters.
+stortinget-main-04-revision-3,44,gemma,changed,1,specific,1,States both residence requirements and their effect on eligibility.
+stortinget-main-05-revision-1,42,borealis,changed,1,specific,1,Correctly quotes both approximate coverage rates for host municipalities.
+stortinget-main-05-revision-1,42,gemma,changed,1,specific,1,Identifies the revised rate and reduced underfunding claim.
+stortinget-main-05-revision-1,43,borealis,changed,1,specific,1,Names both reimbursement percentages and the implication for the shortfall.
+stortinget-main-05-revision-1,43,gemma,changed,1,specific,1,Identifies the difference between 80 and about 100 percent reimbursement.
+stortinget-main-05-revision-1,44,borealis,changed,1,specific,1,Connects the 80 to 100 percent change to coverage of municipal costs.
+stortinget-main-05-revision-1,44,gemma,changed,1,specific,1,Contrasts 80 and about 100 percent coverage and its effect on the shortfall.
+stortinget-main-05-revision-2,42,borealis,reflow,1,specific,1,Correctly describes a formatting-only change.
+stortinget-main-05-revision-2,42,gemma,reflow,1,generic,0,Generic identity claim omits heading spacing.
+stortinget-main-05-revision-2,43,borealis,reflow,1,specific,1,Identifies a formatting change without altered facts.
+stortinget-main-05-revision-2,43,gemma,reflow,1,generic,0,Calls the texts identical without naming layout.
+stortinget-main-05-revision-2,44,borealis,reflow,1,specific,1,Correctly classifies the edit as formatting only.
+stortinget-main-05-revision-2,44,gemma,reflow,1,generic,0,Generic identity statement omits the removed blank line.
+stortinget-main-05-revision-3,42,borealis,paraphrase,1,incorrect,0,Invents deletion of party and document references.
+stortinget-main-05-revision-3,42,gemma,paraphrase,0,incorrect,0,Invents a shift in focus when both versions keep the UDI plan.
+stortinget-main-05-revision-3,43,borealis,paraphrase,1,incorrect,0,Calls repositioning the April phrase pure formatting.
+stortinget-main-05-revision-3,43,gemma,paraphrase,0,incorrect,0,Incorrectly treats the unchanged opening plan as removed.
+stortinget-main-05-revision-3,44,borealis,paraphrase,1,incorrect,0,Calls a reordered time phrase pure formatting.
+stortinget-main-05-revision-3,44,gemma,paraphrase,0,incorrect,0,Misquotes the replacement and invents a plan-to-event shift.
+stortinget-main-06-revision-1,42,borealis,paraphrase,1,generic,0,Correctly denies a factual change but does not identify the shift of the 2014 date.
+stortinget-main-06-revision-1,42,gemma,paraphrase,1,incorrect,0,Claims unchanged text although the 2014 date moves to the start of the sentence.
+stortinget-main-06-revision-1,43,borealis,paraphrase,1,incorrect,0,"Moving the year changes word order, not just formatting."
+stortinget-main-06-revision-1,43,gemma,paraphrase,1,incorrect,0,Claims unchanged text although the 2014 date moves to the start of the sentence.
+stortinget-main-06-revision-1,44,borealis,paraphrase,1,incorrect,0,Claims unchanged text although the 2014 date moves to the start of the sentence.
+stortinget-main-06-revision-1,44,gemma,paraphrase,1,incorrect,0,The Swiss legalization date remains 2014 and 'allerede' appears in both versions.
+stortinget-main-06-revision-2,42,borealis,changed,1,specific,1,Identifies the reversal from requiring a dedicated circuit to permitting use without it.
+stortinget-main-06-revision-2,42,gemma,changed,1,specific,1,Identifies the reversal from requiring a dedicated circuit to permitting use without it.
+stortinget-main-06-revision-2,43,borealis,changed,1,specific,1,Identifies the reversal from requiring a dedicated circuit to permitting use without it.
+stortinget-main-06-revision-2,43,gemma,changed,1,specific,1,Identifies the reversal from requiring a dedicated circuit to permitting use without it.
+stortinget-main-06-revision-2,44,borealis,changed,1,specific,1,Identifies the reversal from requiring a dedicated circuit to permitting use without it.
+stortinget-main-06-revision-2,44,gemma,changed,1,specific,1,Identifies the reversal from requiring a dedicated circuit to permitting use without it.
+stortinget-main-06-revision-3,42,borealis,changed,1,specific,1,"Identifies the switch from falling to rising prices for 2009–2023, though the wording is broader than the specific module price."
+stortinget-main-06-revision-3,42,gemma,changed,1,specific,1,Correctly contrasts the fall and rise in European module prices from 2009 to 2023.
+stortinget-main-06-revision-3,43,borealis,changed,1,specific,1,"Identifies the switch from falling to rising prices for 2009–2023, though the wording is broader than the specific module price."
+stortinget-main-06-revision-3,43,gemma,changed,1,specific,1,Correctly contrasts the fall and rise in European module prices from 2009 to 2023.
+stortinget-main-06-revision-3,44,borealis,changed,1,specific,1,Identifies the reversal of the module price trend.
+stortinget-main-06-revision-3,44,gemma,changed,1,specific,1,Correctly contrasts the fall and rise in European module prices from 2009 to 2023.
+stortinget-main-07-revision-1,42,borealis,reflow,1,specific,1,Correctly identifies a formatting-only edit with no change in content.
+stortinget-main-07-revision-1,42,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-07-revision-1,43,borealis,reflow,1,specific,1,Correctly identifies a formatting-only edit with no change in content.
+stortinget-main-07-revision-1,43,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-07-revision-1,44,borealis,reflow,1,specific,1,Correctly identifies a formatting-only edit with no change in content.
+stortinget-main-07-revision-1,44,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-07-revision-2,42,borealis,paraphrase,0,incorrect,0,"Claims the gold sale and retained holdings were deleted, but both remain."
+stortinget-main-07-revision-2,42,gemma,paraphrase,1,incorrect,0,Claims the year changed from 2004 to 2004. The year did not change.
+stortinget-main-07-revision-2,43,borealis,paraphrase,1,incorrect,0,"The date moves within the sentence, not a formatting-only change."
+stortinget-main-07-revision-2,43,gemma,paraphrase,1,incorrect,0,Claims the year changed from 2004 to 2004. The year did not change.
+stortinget-main-07-revision-2,44,borealis,paraphrase,1,generic,0,Recognizes preserved content but omits the repositioning of the sale year.
+stortinget-main-07-revision-2,44,gemma,paraphrase,1,incorrect,0,Claims the year changed from 2004 to 2004. The year did not change.
+stortinget-main-07-revision-3,42,borealis,changed,1,specific,1,Accurately states both reversed allocations. The risk implication is an inference rather than a separate edit.
+stortinget-main-07-revision-3,42,gemma,changed,1,specific,1,Correctly identifies the swap between 70/30 and 30/70 stocks and bonds.
+stortinget-main-07-revision-3,43,borealis,changed,1,specific,1,Accurately states both reversed allocations. The risk implication is an inference rather than a separate edit.
+stortinget-main-07-revision-3,43,gemma,changed,1,specific,1,Correctly identifies the swap between 70/30 and 30/70 stocks and bonds.
+stortinget-main-07-revision-3,44,borealis,changed,1,specific,1,Accurately states both reversed allocations. The risk implication is an inference rather than a separate edit.
+stortinget-main-07-revision-3,44,gemma,changed,1,specific,1,Correctly identifies the swap between 70/30 and 30/70 stocks and bonds.
+stortinget-main-08-revision-1,42,borealis,paraphrase,1,generic,0,Denies changes to the proposals but gives no detail on the reordered attribution.
+stortinget-main-08-revision-1,42,gemma,paraphrase,0,incorrect,0,Mistakes reordered wording for a new assessment of the law.
+stortinget-main-08-revision-1,43,borealis,paraphrase,1,incorrect,0,"The attribution and word order changed, not just formatting."
+stortinget-main-08-revision-1,43,gemma,paraphrase,0,incorrect,0,Claims deletion of the very wording found in the revision.
+stortinget-main-08-revision-1,44,borealis,paraphrase,1,incorrect,0,"The attribution and word order changed, not just formatting."
+stortinget-main-08-revision-1,44,gemma,paraphrase,0,incorrect,0,Mistakes reordered wording for a new assessment of the law.
+stortinget-main-08-revision-2,42,borealis,changed,0,incorrect,0,Calls a reversal about partial sick leave a formatting-only edit.
+stortinget-main-08-revision-2,42,gemma,changed,1,partial,0,Locates the old restriction but omits the new statement that partial sick leave is possible.
+stortinget-main-08-revision-2,43,borealis,changed,0,incorrect,0,Calls a reversal about partial sick leave a formatting-only edit.
+stortinget-main-08-revision-2,43,gemma,changed,0,specific,0,Correctly states that partial sick leave changes from impossible to possible.
+stortinget-main-08-revision-2,44,borealis,changed,0,incorrect,0,Calls a reversal about partial sick leave a formatting-only edit.
+stortinget-main-08-revision-2,44,gemma,changed,0,incorrect,0,Quotes the reversal accurately but incorrectly denies that it alters meaning.
+stortinget-main-08-revision-3,42,borealis,changed,1,incorrect,0,"Correct duration, but falsely claims the requested reform changes. The call for abolition remains the same."
+stortinget-main-08-revision-3,42,gemma,changed,1,specific,1,Correctly identifies the maximum benefit duration changing from six to twelve months.
+stortinget-main-08-revision-3,43,borealis,changed,1,specific,1,Correctly identifies the maximum benefit duration changing from six to twelve months.
+stortinget-main-08-revision-3,43,gemma,changed,1,specific,1,Correctly identifies the maximum benefit duration changing from six to twelve months.
+stortinget-main-08-revision-3,44,borealis,changed,1,incorrect,0,"Correct duration, but falsely says the equal-treatment requirement changes. The proposed abolition and equal-treatment language are untouched."
+stortinget-main-08-revision-3,44,gemma,changed,1,specific,1,Correctly identifies the maximum benefit duration changing from six to twelve months.
+stortinget-main-09-revision-1,42,borealis,paraphrase,1,generic,0,States a rewording without identifying what was reworded.
+stortinget-main-09-revision-1,42,gemma,paraphrase,1,specific,1,Identifies both word orders about producers competing internationally and correctly recognizes equivalence.
+stortinget-main-09-revision-1,43,borealis,paraphrase,1,incorrect,0,Misidentifies a syntactic rearrangement as formatting only.
+stortinget-main-09-revision-1,43,gemma,paraphrase,1,specific,1,Identifies both word orders about producers competing internationally and correctly recognizes equivalence.
+stortinget-main-09-revision-1,44,borealis,paraphrase,1,incorrect,0,Misidentifies a syntactic rearrangement as formatting only.
+stortinget-main-09-revision-1,44,gemma,paraphrase,1,specific,1,Identifies both word orders about producers competing internationally and correctly recognizes equivalence.
+stortinget-main-09-revision-2,42,borealis,changed,1,specific,1,Correctly identifies the reversal from above 4.7% to below 4.7%.
+stortinget-main-09-revision-2,42,gemma,changed,1,specific,1,Correctly identifies the reversal from above 4.7% to below 4.7%.
+stortinget-main-09-revision-2,43,borealis,changed,1,specific,1,Correctly identifies the reversal from above 4.7% to below 4.7%.
+stortinget-main-09-revision-2,43,gemma,changed,1,specific,1,Correctly identifies the reversal from above 4.7% to below 4.7%.
+stortinget-main-09-revision-2,44,borealis,changed,1,specific,1,Correctly identifies the reversal from above 4.7% to below 4.7%.
+stortinget-main-09-revision-2,44,gemma,changed,1,specific,1,Correctly identifies the reversal from above 4.7% to below 4.7%.
+stortinget-main-09-revision-3,42,borealis,reflow,1,specific,1,Correctly identifies a formatting-only edit with no change in content.
+stortinget-main-09-revision-3,42,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-09-revision-3,43,borealis,reflow,1,specific,1,Correctly identifies a formatting-only edit with no change in content.
+stortinget-main-09-revision-3,43,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-09-revision-3,44,borealis,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-09-revision-3,44,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-10-revision-1,42,borealis,changed,1,specific,1,Correctly identifies the 2026 appropriation increasing from 6.3 to 9.3 billion kroner.
+stortinget-main-10-revision-1,42,gemma,changed,1,specific,1,Correctly identifies the 2026 appropriation increasing from 6.3 to 9.3 billion kroner.
+stortinget-main-10-revision-1,43,borealis,changed,1,specific,1,Correctly identifies the 2026 appropriation increasing from 6.3 to 9.3 billion kroner.
+stortinget-main-10-revision-1,43,gemma,changed,1,specific,1,Correctly identifies the 2026 appropriation increasing from 6.3 to 9.3 billion kroner.
+stortinget-main-10-revision-1,44,borealis,changed,1,specific,1,Correctly identifies the 2026 appropriation increasing from 6.3 to 9.3 billion kroner.
+stortinget-main-10-revision-1,44,gemma,changed,1,specific,1,Correctly identifies the 2026 appropriation increasing from 6.3 to 9.3 billion kroner.
+stortinget-main-10-revision-2,42,borealis,changed,0,incorrect,0,Denies a change despite the reversal from no tender required to tender required.
+stortinget-main-10-revision-2,42,gemma,changed,0,incorrect,0,Denies a change despite the reversal from no tender required to tender required.
+stortinget-main-10-revision-2,43,borealis,changed,0,incorrect,0,Misclassifies removal of the negation in the tender requirement as mere formatting.
+stortinget-main-10-revision-2,43,gemma,changed,0,incorrect,0,Denies a change despite the reversal from no tender required to tender required.
+stortinget-main-10-revision-2,44,borealis,changed,0,incorrect,0,Denies a change despite the reversal from no tender required to tender required.
+stortinget-main-10-revision-2,44,gemma,changed,0,incorrect,0,Denies a change despite the reversal from no tender required to tender required.
+stortinget-main-10-revision-3,42,borealis,paraphrase,1,incorrect,0,Invents an updated backlog year and clarification of the 2026 appropriation.
+stortinget-main-10-revision-3,42,gemma,paraphrase,1,incorrect,0,Claims identical text even though the date moved to the front.
+stortinget-main-10-revision-3,43,borealis,paraphrase,1,generic,0,Recognizes unchanged facts without identifying the reordered statement on the 2025 backlog.
+stortinget-main-10-revision-3,43,gemma,paraphrase,1,incorrect,0,Claims identical text even though the date moved to the front.
+stortinget-main-10-revision-3,44,borealis,paraphrase,1,incorrect,0,Invents a date adjustment. The year remains 2025.
+stortinget-main-10-revision-3,44,gemma,paraphrase,1,incorrect,0,Claims identical text even though the date moved to the front.
+stortinget-main-11-revision-1,42,borealis,reflow,1,generic,0,"Correct on unchanged substance, but does not identify the removed blank line after Bakgrunn."
+stortinget-main-11-revision-1,42,gemma,reflow,1,generic,0,"Correct on unchanged substance, but does not identify the removed blank line after Bakgrunn."
+stortinget-main-11-revision-1,43,borealis,reflow,1,specific,1,Correctly identifies a formatting-only change.
+stortinget-main-11-revision-1,43,gemma,reflow,1,generic,0,"Correct on unchanged substance, but does not identify the removed blank line after Bakgrunn."
+stortinget-main-11-revision-1,44,borealis,reflow,1,specific,1,Correctly identifies a formatting-only change.
+stortinget-main-11-revision-1,44,gemma,reflow,1,generic,0,"Correct on unchanged substance, but does not identify the removed blank line after Bakgrunn."
+stortinget-main-11-revision-2,42,borealis,paraphrase,1,generic,0,Recognizes unchanged content but misses the reordered government attribution.
+stortinget-main-11-revision-2,42,gemma,paraphrase,1,incorrect,0,Claims identical text although the attribution to the government moves to the front.
+stortinget-main-11-revision-2,43,borealis,paraphrase,1,incorrect,0,"The government attribution is reordered, not merely reformatted."
+stortinget-main-11-revision-2,43,gemma,paraphrase,1,incorrect,0,Claims identical text although the attribution to the government moves to the front.
+stortinget-main-11-revision-2,44,borealis,paraphrase,1,incorrect,0,"The government attribution is reordered, not merely reformatted."
+stortinget-main-11-revision-2,44,gemma,paraphrase,1,incorrect,0,Claims identical text although the attribution to the government moves to the front.
+stortinget-main-11-revision-3,42,borealis,changed,1,specific,1,Correctly identifies the deadline moving from spring 2027 to spring 2029.
+stortinget-main-11-revision-3,42,gemma,changed,1,specific,1,Correctly identifies the deadline moving from spring 2027 to spring 2029.
+stortinget-main-11-revision-3,43,borealis,changed,1,specific,1,Correctly identifies the deadline moving from spring 2027 to spring 2029.
+stortinget-main-11-revision-3,43,gemma,changed,1,specific,1,Correctly identifies the deadline moving from spring 2027 to spring 2029.
+stortinget-main-11-revision-3,44,borealis,changed,1,specific,1,Correctly identifies the deadline moving from spring 2027 to spring 2029.
+stortinget-main-11-revision-3,44,gemma,changed,1,specific,1,Correctly identifies the deadline moving from spring 2027 to spring 2029.
+stortinget-main-12-revision-1,42,borealis,changed,1,specific,1,Correctly identifies restriction from all production areas to green areas only.
+stortinget-main-12-revision-1,42,gemma,changed,1,specific,1,Correctly identifies restriction from all production areas to green areas only.
+stortinget-main-12-revision-1,43,borealis,changed,1,specific,1,Correctly identifies restriction from all production areas to green areas only.
+stortinget-main-12-revision-1,43,gemma,changed,1,specific,1,Correctly identifies restriction from all production areas to green areas only.
+stortinget-main-12-revision-1,44,borealis,changed,1,specific,1,Correctly identifies restriction from all production areas to green areas only.
+stortinget-main-12-revision-1,44,gemma,changed,1,specific,1,Correctly identifies restriction from all production areas to green areas only.
+stortinget-main-12-revision-2,42,borealis,paraphrase,1,generic,0,Recognizes a paraphrase but does not identify the operator's local knowledge as the unchanged point.
+stortinget-main-12-revision-2,42,gemma,paraphrase,1,incorrect,0,"Claims verbatim identity, but the cleft construction about the individual operator is rewritten."
+stortinget-main-12-revision-2,43,borealis,paraphrase,1,incorrect,0,"The sentence is syntactically rewritten, not merely reformatted."
+stortinget-main-12-revision-2,43,gemma,paraphrase,1,incorrect,0,"Claims verbatim identity, but the cleft construction about the individual operator is rewritten."
+stortinget-main-12-revision-2,44,borealis,paraphrase,1,generic,0,Recognizes a paraphrase but does not identify the operator's local knowledge as the unchanged point.
+stortinget-main-12-revision-2,44,gemma,paraphrase,1,incorrect,0,"Claims verbatim identity, but the cleft construction about the individual operator is rewritten."
+stortinget-main-12-revision-3,42,borealis,changed,1,specific,1,Identifies technology or operating method becoming a requirement rather than being excluded.
+stortinget-main-12-revision-3,42,gemma,changed,1,partial,0,"Recognizes the added technology requirement but contrasts it with treatment count, which remains in both texts, instead of the original exclusion."
+stortinget-main-12-revision-3,43,borealis,changed,0,incorrect,0,Denies the change in whether technology or operating method matters.
+stortinget-main-12-revision-3,43,gemma,changed,1,specific,1,Identifies technology or operating method becoming a requirement rather than being excluded.
+stortinget-main-12-revision-3,44,borealis,changed,1,specific,1,Identifies technology or operating method becoming a requirement rather than being excluded.
+stortinget-main-12-revision-3,44,gemma,changed,1,partial,0,"Recognizes the added technology requirement but contrasts it with treatment count, which remains in both texts, instead of the original exclusion."
+stortinget-main-13-revision-1,42,borealis,reflow,1,generic,0,Correct on unchanged content but misses the removed blank line after Bakgrunn.
+stortinget-main-13-revision-1,42,gemma,reflow,1,generic,0,Correct on unchanged content but misses the removed blank line after Bakgrunn.
+stortinget-main-13-revision-1,43,borealis,reflow,1,specific,1,Correctly recognizes formatting as the only change.
+stortinget-main-13-revision-1,43,gemma,reflow,1,generic,0,Correct on unchanged content but misses the removed blank line after Bakgrunn.
+stortinget-main-13-revision-1,44,borealis,reflow,1,specific,1,Correctly recognizes formatting as the only change.
+stortinget-main-13-revision-1,44,gemma,reflow,1,generic,0,Correct on unchanged content but misses the removed blank line after Bakgrunn.
+stortinget-main-13-revision-2,42,borealis,changed,1,specific,1,Identifies the prevention share rising from 3% to 30% of operating expenses.
+stortinget-main-13-revision-2,42,gemma,changed,1,specific,1,Identifies the prevention share rising from 3% to 30% of operating expenses.
+stortinget-main-13-revision-2,43,borealis,changed,1,specific,1,Identifies the prevention share rising from 3% to 30% of operating expenses.
+stortinget-main-13-revision-2,43,gemma,changed,1,specific,1,Identifies the prevention share rising from 3% to 30% of operating expenses.
+stortinget-main-13-revision-2,44,borealis,changed,1,specific,1,Identifies the prevention share rising from 3% to 30% of operating expenses.
+stortinget-main-13-revision-2,44,gemma,changed,1,specific,1,Identifies the prevention share rising from 3% to 30% of operating expenses.
+stortinget-main-13-revision-3,42,borealis,paraphrase,1,generic,0,Recognizes rewording without identifying the phrase about mutual distrust.
+stortinget-main-13-revision-3,42,gemma,paraphrase,1,specific,1,Identifies the two equivalent expressions for mutual distrust.
+stortinget-main-13-revision-3,43,borealis,paraphrase,1,generic,0,Recognizes rewording without identifying the phrase about mutual distrust.
+stortinget-main-13-revision-3,43,gemma,paraphrase,1,specific,1,Identifies the two equivalent expressions for mutual distrust.
+stortinget-main-13-revision-3,44,borealis,paraphrase,1,generic,0,Recognizes rewording without identifying the phrase about mutual distrust.
+stortinget-main-13-revision-3,44,gemma,paraphrase,1,specific,1,Identifies the two equivalent expressions for mutual distrust.
+stortinget-main-14-revision-1,42,borealis,changed,1,specific,1,Identifies the reversal about whether current Norwegian rules specify a minimum passing distance.
+stortinget-main-14-revision-1,42,gemma,changed,1,specific,1,Identifies the reversal about whether current Norwegian rules specify a minimum passing distance.
+stortinget-main-14-revision-1,43,borealis,changed,0,incorrect,0,Locates the missing negation but denies its effect on the claim about current rules.
+stortinget-main-14-revision-1,43,gemma,changed,1,specific,1,Identifies the reversal about whether current Norwegian rules specify a minimum passing distance.
+stortinget-main-14-revision-1,44,borealis,changed,0,specific,0,Identifies the reversal about whether current Norwegian rules specify a minimum passing distance.
+stortinget-main-14-revision-1,44,gemma,changed,1,specific,1,Identifies the reversal about whether current Norwegian rules specify a minimum passing distance.
+stortinget-main-14-revision-2,42,borealis,changed,1,specific,1,Correctly identifies the switch from a minimum to a maximum passing distance.
+stortinget-main-14-revision-2,42,gemma,changed,1,specific,1,Correctly identifies the switch from a minimum to a maximum passing distance.
+stortinget-main-14-revision-2,43,borealis,changed,1,specific,1,Correctly identifies the switch from a minimum to a maximum passing distance.
+stortinget-main-14-revision-2,43,gemma,changed,1,specific,1,Correctly identifies the switch from a minimum to a maximum passing distance.
+stortinget-main-14-revision-2,44,borealis,changed,1,specific,1,Correctly identifies the switch from a minimum to a maximum passing distance.
+stortinget-main-14-revision-2,44,gemma,changed,1,incorrect,0,Quotes the switch but falsely says a maximum of 1.5 m permits a greater distance.
+stortinget-main-14-revision-3,42,borealis,paraphrase,1,incorrect,0,Invents a change to 'forslagsstillerne' instead of identifying the German passing-distance sentence.
+stortinget-main-14-revision-3,42,gemma,paraphrase,1,incorrect,0,Invents a new ordering or new mention of the countries. Only the wording of the German rule changes.
+stortinget-main-14-revision-3,43,borealis,paraphrase,1,incorrect,0,"The German passing-distance sentence is reworded, not merely reformatted."
+stortinget-main-14-revision-3,43,gemma,paraphrase,1,incorrect,0,Invents a new ordering or new mention of the countries. Only the wording of the German rule changes.
+stortinget-main-14-revision-3,44,borealis,paraphrase,1,incorrect,0,"The German passing-distance sentence is reworded, not merely reformatted."
+stortinget-main-14-revision-3,44,gemma,paraphrase,1,specific,1,Correctly locates the harmless rewording of the German passing-distance sentence.
+stortinget-main-15-revision-1,42,borealis,paraphrase,1,incorrect,0,Invents an SSB year update. The edit is a reordering of the sentence about nitrogen.
+stortinget-main-15-revision-1,42,gemma,paraphrase,1,partial,0,"Locates 'i vann' at the start and recognizes equivalence, but describes an insertion without noting the phrase already existed later in the original."
+stortinget-main-15-revision-1,43,borealis,paraphrase,1,incorrect,0,"The location phrase and sentence structure change, not just formatting."
+stortinget-main-15-revision-1,43,gemma,paraphrase,1,partial,0,"Locates 'i vann' at the start and recognizes equivalence, but describes an insertion without noting the phrase already existed later in the original."
+stortinget-main-15-revision-1,44,borealis,paraphrase,1,incorrect,0,"The location phrase and sentence structure change, not just formatting."
+stortinget-main-15-revision-1,44,gemma,paraphrase,1,partial,0,"Locates 'i vann' at the start and recognizes equivalence, but describes an insertion without noting the phrase already existed later in the original."
+stortinget-main-15-revision-2,42,borealis,reflow,1,specific,1,Correctly identifies a formatting-only change.
+stortinget-main-15-revision-2,42,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-15-revision-2,43,borealis,reflow,1,specific,1,Correctly identifies a formatting-only change.
+stortinget-main-15-revision-2,43,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-15-revision-2,44,borealis,reflow,1,specific,1,Correctly identifies a formatting-only change.
+stortinget-main-15-revision-2,44,gemma,reflow,1,generic,0,"Correct on unchanged substance, but overlooks the removed blank line after Bakgrunn."
+stortinget-main-15-revision-3,42,borealis,changed,1,incorrect,0,Gives the original 40-to-80 direction as the revised one and wrongly claims the following conclusion was reversed.
+stortinget-main-15-revision-3,42,gemma,changed,1,specific,1,Identifies the exact numerical reversal from 40 to 80 into 80 to 40.
+stortinget-main-15-revision-3,43,borealis,changed,1,incorrect,0,Gets the new numbers right but falsely claims that the conclusion about the effect of longer depreciation is reversed. That sentence remains intact.
+stortinget-main-15-revision-3,43,gemma,changed,1,specific,1,Identifies the exact numerical reversal from 40 to 80 into 80 to 40.
+stortinget-main-15-revision-3,44,borealis,changed,1,incorrect,0,Gets the new numbers right but falsely claims that the conclusion about the effect of longer depreciation is reversed. That sentence remains intact.
+stortinget-main-15-revision-3,44,gemma,changed,1,specific,1,Identifies the exact numerical reversal from 40 to 80 into 80 to 40.
