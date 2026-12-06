@@ -1,5 +1,57 @@
 # Borealis and Gemma results
 
+## Experiment 4: Evidence before classification
+
+**6 December 2026.** Gemma explained both sides of the edit more often, even on examples where both models chose the right label. Of 112 matched responses where both detected a real change, Gemma correctly interpreted both versions 93 times (83.0%) and Borealis 77 times (68.8%). Requiring accurate quotations as well gave 93 and 76. This subset excludes missed changes.
+
+### Four separate scores
+
+Each model answered 90 revisions across three seeds. The [scored answers](evidence.csv) include the full Norwegian text of each response, its four binary scores and a review note. The last row requires all four components in the same response.
+
+| Component | Borealis | Gemma | Borealis minus Gemma | 97.5% interval (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Identified the actual edit | 145/270 (53.7%) | 178/270 (65.9%) | −12.22 pp | −22.59 to −1.48 |
+| Explained the original meaning | 188/270 (69.6%) | 229/270 (84.8%) | −15.19 pp | −25.93 to −3.70 |
+| Explained the revised meaning | 170/270 (63.0%) | 206/270 (76.3%) | −13.33 pp | −22.59 to −2.96 |
+| Classified correctly | 238/270 (88.1%) | 256/270 (94.8%) | −6.67 pp | −14.44 to +0.74 |
+| Passed all four | 110/270 (40.7%) | 153/270 (56.7%) | −15.93 pp | −29.63 to −2.22 |
+
+| Group | Borealis correct label | Gemma correct label | Borealis all four | Gemma all four |
+| --- | ---: | ---: | ---: | ---: |
+| Meaning changed | 113/135 | 129/135 | 77/135 | 108/135 |
+| Equivalent wording | 86/90 | 82/90 | 31/90 | 45/90 |
+| Spacing only | 39/45 | 45/45 | 2/45 | 0/45 |
+
+Spacing edits required identifying the missing line break or spacing difference. Both models usually overlooked it. Excluding these cases, Borealis passed all four on 108/225 (48%) and Gemma on 153/225 (68%). All reference labels were definite. This study cannot establish performance on genuinely ambiguous changes or reveal how the models arrived at their answers.
+
+### Comparison with previous experiments
+
+| Revision score out of 270 | Borealis | Gemma |
+| --- | ---: | ---: |
+| Experiment 1, 512-token JSON with original format penalties | 176 | 230 |
+| Experiment 2, 1,024-token JSON with original format penalties | 177 | 230 |
+| Experiment 1, extracted label only | 211 | 230 |
+| Experiment 3, label alone | 201 | 258 |
+| Experiment 3, label then short explanation | 251 | 247 |
+| Experiment 4, evidence then label | 238 | 256 |
+
+Relative to the short explanation, Borealis corrected 10 decisions and lost 23. Gemma corrected 12 and lost 3. The new prompt changed both the order and the amount of evidence requested, so the effect of ordering alone is unknown. Only classification is directly comparable across prompt formats. Experiment 3's explanation audit used a different rubric.
+
+### What the answers reveal
+
+- **Workplace or residence** (`ssb-main-15-revision-3`). Both models now detected “sistnevnte” becoming “førstnevnte” in all three runs. Borealis reversed the referents every time. Gemma correctly explained that the basis changed from workplace to residence.
+- **Minimum or maximum** (`stortinget-main-14-revision-2`). All six answers quoted the switch from a minimum to a maximum of 1.5 metres and classified it correctly. Only Borealis at seed 43 correctly interpreted the new upper bound. The other five retained a lower bound.
+- **Negation** (`stortinget-main-10-revision-2`). Both models still missed the deletion of “ikke” from the tender requirement in all three runs. They summarized the railway reform instead.
+- **Numerical direction** (`ssb-main-01-revision-3`). Borealis had previously called 28% to 38% a reduction. Both models now passed all four checks across seeds.
+
+### Review and reproducibility
+
+Three AI reviewers each scored 30 revisions, with model and seed hidden, the final label visible and one review per answer. We spot-checked the ratings against the text and reconciled inconsistent arithmetic. See the [scoring rules](../README.md#scoring-rules). The numerical revisions in `ssb-main-02-revision-3` and `stortinget-main-15-revision-3` retained conflicting direction words. Repeating a contradiction without resolving it lost interpretation credit. In `stortinget-main-06-revision-2` the surrounding cost claim remained after a requirement changed. Excluding these three cases leaves 107/261 versus 151/261 passing all four. Human validation would be useful before treating these grades as definitive.
+
+Run `python studies/borealis/compare_evidence.py` for the tables. Exploratory intervals resample 30 paired document families within publisher 10,000 times using seed 20261111. They account for repeated seeds but exclude grading uncertainty and have no simultaneous coverage guarantee. The label interval includes zero.
+
+Run `evidence-3b8298eec3a6d72b` ran on the university V100 from 14:43 to 17:05 UTC. The two checkpoint hashes, runtime versions, original inputs, sampling settings, seeds 42–44 and 8,192-token context were verified. Only the format instruction changed from Experiment 3. All 540 responses matched their prompt hashes, contained a readable label and finished within 512 tokens. Mean output length was 130.1 tokens for Borealis and 123.8 for Gemma. No paid API judge was used. The server and local `outputs.zip` matched SHA-256 `7c6b0a2f021b7950100b130360efce868b38c76e9d10b001b6c3f2ce9dfdb74b`. The archive, generation log and masked packets stay under the ignored local run folder.
+
 ## Experiment 3: Response format
 
 **6 December 2026.** Asking for a short explanation improved Borealis by 50 correct decisions out of 270. Gemma made 11 fewer correct decisions with that instruction. Gemma led clearly when asked for a label alone. The four-decision difference with explanations was too small to establish a winner.

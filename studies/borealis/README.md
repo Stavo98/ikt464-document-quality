@@ -4,6 +4,35 @@ Did Borealis outperform its parent model, Gemma 3, under the same review instruc
 
 The [512 vs. 1,024 token comparison](results/README.md#doubling-the-output-limit) shows how much of the gap remained when both models had more space to answer.
 
+## Experiment 4
+
+Read the [results and examples](results/README.md#experiment-4-evidence-before-classification) or run `python studies/borealis/compare_evidence.py` from the repository root to summarize the [540 scored answers](results/evidence.csv) offline.
+
+The [four-line prompt](experiment4.py) uses the Experiment 3 runner and puts the classification last. Only the format instruction changes. The 90 existing revisions all have definite labels. They test sensitivity to small edits and paraphrases, with no new ambiguity set.
+
+Use the environment below. Generation resumes from the printed folder. Replace `RUN_FOLDER` with that path.
+
+```sh
+python studies/borealis/experiment4.py --check
+python studies/borealis/experiment4.py
+python studies/borealis/score_evidence.py RUN_FOLDER --prepare RUN_FOLDER/packets.json
+```
+
+### Scoring rules
+
+Review the shuffled answers against the supplied passages and reference, without seeing model or seed. Give each of the first three components 0 or 1 independently, even if the final label is wrong. Use context across lines to resolve references, but score an incorrect quotation separately from a correct interpretation. Ignore harmless punctuation and layout variations. Missing, materially false or contradictory content scores zero on the affected component. Keep usable components of truncated answers.
+
+1. **Edit.** Identify the actual old and new wording with short, accurate quotes or exact changed values in context. A one-sided insertion or deletion must identify the affected clause. For whitespace, name the spacing, paragraph or line-break change.
+2. **Before.** State the original proposition accurately, including the relevant subject, number, scope or negation. A quotation alone in the edit field earns no interpretation credit.
+3. **After.** State the revised proposition accurately. Explicitly saying that a correctly explained proposition still holds is sufficient for a paraphrase. A generic “same meaning” without an anchored proposition earns no interpretation credit. For whitespace, accept a correct summary of the same affected content on both sides.
+4. **Classification.** Match the explicit decision to the reference label automatically. An absent or conflicting decision earns zero.
+
+Save a JSON object mapping each anonymous answer ID to `[edit, before, after, "brief reason"]`. Score the reviewed answers with the command below. Report the four rates separately and the fraction passing all four. Split out spacing-only edits because they have no changed proposition to interpret. No API key is needed.
+
+```sh
+python studies/borealis/score_evidence.py RUN_FOLDER --ratings RUN_FOLDER/ratings.json --output RUN_FOLDER/scored.csv
+```
+
 ## Experiment 3
 
 Run `python studies/borealis/score_formats.py` to summarize the [published decisions and explanations](results/response_formats.csv) offline. Each row matches the original JSON answer to a label alone and a label with a short explanation.

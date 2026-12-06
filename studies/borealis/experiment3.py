@@ -16,7 +16,7 @@ FORMATS = {
 }
 
 
-def prompt(case, doc, mode):
+def prompt(case, doc, mode, formats=FORMATS):
     question = case["question"].split(" Oppgi ")[0]
     return (
         "Svar på bokmål. Bruk bare den oppgitte teksten; ikke bruk ekstern kunnskap. "
@@ -26,7 +26,7 @@ def prompt(case, doc, mode):
         "Bruk etiketten meaning_changed eller meaning_preserved; bruk uncertain "
         "bare hvis tekstene ikke gir grunnlag for en avgjørelse. "
         + "\n\nFØR:\n" + doc["text"] + "\n\nETTER:\n" + case["modified_text"]
-        + "\n\nOPPGAVE:\n" + question + "\n\nFORMKRAV: " + FORMATS[mode]
+        + "\n\nOPPGAVE:\n" + question + "\n\nFORMKRAV: " + formats[mode]
     )
 
 
@@ -34,7 +34,7 @@ def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def inputs():
+def inputs(formats=FORMATS):
     def read(name):
         return [json.loads(line) for line in (HERE / name).read_bytes().splitlines()]
 
@@ -44,24 +44,24 @@ def inputs():
     revisions = [c for c in cases if c["task"] == "revision"]
     if len({c["id"] for c in revisions}) != 90 or len(revisions) != 90 or len(docs) != 30:
         raise ValueError("Expected 90 unique revisions and 30 documents")
-    prompts = {(c["id"], mode): prompt(c, docs[c["document_id"]], mode)
-               for c in revisions for mode in FORMATS}
+    prompts = {(c["id"], mode): prompt(c, docs[c["document_id"]], mode, formats)
+               for c in revisions for mode in formats}
     return config, cases, prompts
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(formats=FORMATS, prefix="format", description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--check", action="store_true", help="Build all prompts offline")
     parser.add_argument("--models", type=Path, help="Optional directory containing model ID/revision snapshots")
     args = parser.parse_args()
-    config, cases, prompts = inputs()
+    config, cases, prompts = inputs(formats)
     seeds = config["generation"]["seeds"]
     hashes = {f"{case}/{mode}": digest(text) for (case, mode), text in prompts.items()}
     manifest = {"models": config["models"], "generation": config["generation"],
                 "runtime": config["runtime"], "sampling_seed": config["sampling_seed"],
                 "prompt_hashes": hashes, "backend": digest((HERE / "models.py").read_text(encoding="utf-8"))}
     run_id = digest(json.dumps(manifest, sort_keys=True))[:16]
-    out = HERE / "runs" / ("format-" + run_id)
+    out = HERE / "runs" / (prefix + "-" + run_id)
     print(f"{len(prompts)} prompts, {len(prompts)*len(seeds)*len(config['models'])} outputs. Folder: {out}")
     if args.check:
         return
@@ -79,7 +79,7 @@ def main():
                 for case, seed in jobs:
                     if case["task"] != "revision":
                         continue
-                    for mode in FORMATS:
+                    for mode in formats:
                         cid = case["id"]
                         path = out / f"{name}-{cid}-{seed}-{mode}.json"
                         if path.exists():
