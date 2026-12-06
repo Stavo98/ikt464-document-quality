@@ -1,0 +1,7 @@
+task,model,score_512_pct,score_1024_pct,change_pp,low_97_5_pp,high_97_5_pp
+comprehension,borealis,73.1481,75.1852,2.037,0.1852,4.4444
+comprehension,gemma,89.0741,89.0741,0.0,0.0,0.0
+comprehension,gap,-15.9259,-13.8889,2.037,0.1852,4.4444
+meaning_changes,borealis,65.1852,65.5556,0.3704,0.0,1.4815
+meaning_changes,gemma,85.1852,85.1852,0.0,0.0,0.0
+meaning_changes,gap,-20.0,-19.6296,0.3704,0.0,1.4815

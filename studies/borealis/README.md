@@ -2,6 +2,8 @@
 
 Did Borealis outperform its parent model, Gemma 3, under the same review instructions? Gemma scored higher on both tasks in this sample.
 
+The [512 vs. 1,024 token comparison](results/README.md#doubling-the-output-limit) shows how much of the gap remained when both models had more space to answer.
+
 ## Run the comparison
 
 From the repository root, check the 30 documents and 180 tasks offline. This only needs Python.
