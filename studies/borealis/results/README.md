@@ -1,5 +1,43 @@
 # Borealis and Gemma results
 
+## Experiment 3: Response format
+
+**6 December 2026.** Asking for a short explanation improved Borealis by 50 correct decisions out of 270. Gemma made 11 fewer correct decisions with that instruction. Gemma led clearly when asked for a label alone. The four-decision difference with explanations was too small to establish a winner.
+
+| Revision prompt and scoring | Borealis | Gemma | Borealis minus Gemma |
+| --- | ---: | ---: | ---: |
+| Original JSON, original scoring | 176/270 (65.19%) | 230/270 (85.19%) | −20.00 pp |
+| Same JSON answers, score the explicit label | 211/270 (78.15%) | 230/270 (85.19%) | −7.04 pp |
+| Label alone | 201/270 (74.44%) | 258/270 (95.56%) | −21.11 pp |
+| Label and short explanation | 251/270 (92.96%) | 247/270 (91.48%) | +1.48 pp |
+
+The first two rows use the same saved answers. The original rules scored malformed or truncated responses as zero. Of 43 failed Borealis revisions, 35 already contained a correct label. The second row is the comparable baseline for classification.
+
+### Which errors changed?
+
+| Prompt | Model | Meaning changes detected (135) | Preserved meanings recognized (135) | Mean output tokens |
+| --- | --- | ---: | ---: | ---: |
+| Label alone | Borealis | 66 | 135 | 4.0 |
+| Label alone | Gemma | 123 | 135 | 4.0 |
+| Short explanation | Borealis | 119 | 132 | 45.0 |
+| Short explanation | Gemma | 124 | 123 | 47.1 |
+
+With a label alone, Borealis missed 69 changes. Requesting an explanation recovered 53 of them at the cost of three false alarms. Gemma detected one additional change but introduced 12 false alarms, all on paraphrases. Both models produced their label first, so the experiment measures the effect of requesting an explanation. It cannot show that writing the explanation caused better reasoning.
+
+All 1,080 new answers started with a readable label. Neither model used `uncertain`. One Gemma explanation hit the 512-token cap. On `ssb-main-11-revision-1`, seed 42, it correctly flagged a change but repeated the date range 1996–2010. The actual edit raised the follow-up age from 75 to 80. Counting this response as a failure would give Gemma 246/270 (91.11%). Explanation quality was not graded.
+
+### How to interpret the comparison
+
+We resampled the 30 paired document families within publisher 10,000 times. The exploratory 97.5% intervals for Borealis minus Gemma were −17.04 to +2.59 percentage points for the original extracted labels, −27.78 to −14.07 for labels alone, and −3.33 to +7.04 with explanations. These intervals are for individual contrasts. Repeated seeds are grouped within documents.
+
+All 90 revisions had definitive reference labels. Fifteen were whitespace-only changes. The results show sensitivity to prompt format on these constructed revisions. They do not establish which model handles genuinely ambiguous Norwegian better.
+
+### Run log
+
+Run `format-f2a893d5df4cb5ce` ran from 10:27 to 12:54 UTC on the university V100. Both checkpoints, BF16 runtime, source texts, revisions, seeds 42–44, sampling settings and 512-token limit matched the original run `7d7023ece039722b`. We kept the original classification vocabulary. Both new prompts removed JSON and quotations, and replaced the question's embedded demand for justification with a neutral question. Only the final format instruction differed between them. The original and new prompts therefore differ in several respects.
+
+The [paired CSV](response_formats.csv) contains 540 matched rows with the original and new decisions, lengths, format checks and actual explanations. The [scorer](../score_formats.py) accepts a unique explicit label independently of output layout. The layout check requires an exact label alone on the first nonempty line, one additional nonempty line for explanations and no truncation. It does not assess sentence quality. Raw files and the generation log stay in the ignored local run folder under `studies/borealis/runs/`. No paid API calls were needed.
+
 ## Doubling the output limit
 
 **6 December 2026.** Giving both models 1,024 output tokens recovered seven correct Borealis answers. Gemma still led on both tasks. The extra space improved comprehension more than revision classification.

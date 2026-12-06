@@ -1,8 +1,25 @@
 # Borealis vs. Gemma on Bokmål documents
 
-Did Borealis outperform its parent model, Gemma 3, under the same review instructions? Gemma scored higher on both tasks in this sample.
+Did Borealis outperform its parent model, Gemma 3, under the same review instructions? Gemma scored higher on both tasks in the original JSON study. In [Experiment 3](results/README.md#experiment-3-response-format), the accuracy gap on revisions depended on how we asked the models to answer.
 
 The [512 vs. 1,024 token comparison](results/README.md#doubling-the-output-limit) shows how much of the gap remained when both models had more space to answer.
+
+## Experiment 3
+
+Run `python studies/borealis/score_formats.py` to summarize the [published decisions and explanations](results/response_formats.csv) offline. Each row matches the original JSON answer to a label alone and a label with a short explanation.
+
+To rerun just these two new revision formats, use the same environment and checkpoint access described below. No API judge is involved.
+
+```sh
+python studies/borealis/experiment3.py --check
+python studies/borealis/experiment3.py
+```
+
+The runner resumes from its printed folder. To score fresh responses, replace `RUN_FOLDER` with that path and `ORIGINAL_JSONL` with the original 512-token response log. Choose a new output filename to preserve the published table.
+
+```sh
+python studies/borealis/score_formats.py --run RUN_FOLDER --baseline ORIGINAL_JSONL --csv RUN_FOLDER/scored.csv
+```
 
 ## Run the comparison
 
