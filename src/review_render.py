@@ -102,17 +102,20 @@ class ReviewContext:
 
 def build_context(
     pair: RevisionPair, comments: str | None, images: list[ImageChange] | None, candidates: int = 0,
+    full_text_with_changes: bool = False,
 ) -> ReviewContext:
-    """candidates > 0 suggests that many likely changes per comment (see linking.py)."""
-    draft = not pair.before.strip()
+    """candidates > 0 suggests that many likely changes per comment (see linking.py).
+    full_text_with_changes: review the whole final text as a draft (same task and output as
+    the final-text-only review), with the changed sentences listed as extra information."""
+    draft = not pair.before.strip() or full_text_with_changes
     ctx = ReviewContext(
         pair=pair,
         draft=draft,
-        changes=[] if draft else diff_changes(pair),
+        changes=diff_changes(pair) if pair.before.strip() else [],
         comments=parse_comments(comments),
         images=prompt_images(images or []),
     )
-    if candidates and ctx.changes:
+    if candidates and ctx.changes and not draft:  # suggestions belong to the revision task
         texts = [f"{ch.before} {ch.after}" for ch in ctx.changes]
         ctx.candidates = {c.id: candidate_changes(c.text, texts, candidates) for c in ctx.comments}
     return ctx

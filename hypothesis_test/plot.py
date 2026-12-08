@@ -282,9 +282,14 @@ def plot_deficiencies(rows: dict, out: Path, title: str):
     plt.close(fig)
 
 
-def plot_deficiencies_nocomments(rows: dict, out: Path, title: str):
-    """Deficiency test (no comments): problems the model raised with vs without the previous revision."""
-    s = deficiencies(rows, ("prev-nc", "noprev-nc"))
+def plot_deficiencies_nocomments(rows: dict, out: Path, title: str, pair: tuple[str, str] = ("prev-nc", "noprev-nc")):
+    """Deficiency test (no comments): problems the model raised with vs without the previous revision.
+    pair ("fullprev-nc", "noprev-nc"): full-text test, both variants see the whole final text."""
+    full = pair[0] == "fullprev-nc"
+    with_label = "full text +\nchanged sentences" if full else "with previous\nrevision"
+    with_short = "with the changed sentences" if full else "with previous revision"
+    with_more = "the changed sentences" if full else "the previous revision"
+    s = deficiencies(rows, pair)
     vs = [s["prev"], s["noprev"]]
     colors = SERIES + ["#8f63d2", "#c9a227"]  # one per review section
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.5, 4.2), gridspec_kw={"width_ratios": [1.4, 1]})
@@ -302,7 +307,7 @@ def plot_deficiencies_nocomments(rows: dict, out: Path, title: str):
             x += w
         left.text(x + max(totals) * 0.02, y, f"{totals[y]} in total",
                   va="center", color=TEXT_2, fontsize=8)
-    left.set_yticks(range(2), ["with previous\nrevision", "final text\nonly"])
+    left.set_yticks(range(2), [with_label, "final text\nonly"])
     left.invert_yaxis()
     left.set_xlim(0, max(totals) * 1.4 or 1)
     left.set_xlabel(f"problems raised by the model, summed over {len(s['docs'])} papers", fontsize=8)
@@ -321,23 +326,26 @@ def plot_deficiencies_nocomments(rows: dict, out: Path, title: str):
     right.set_ylim(-0.04 * top, top)
     right.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))  # counts: whole numbers
     right.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-    right.set_xlabel("problems with previous revision", fontsize=8)
+    right.set_xlabel(f"problems {with_short}", fontsize=8)
     right.set_ylabel("problems from final text only", fontsize=8)
     more = sum(b > a for a, b in pts)
     less = sum(b < a for a, b in pts)
     right.set_title("B. Per paper", fontsize=10.5, pad=34)
-    right.text(0, 1.03, f"above the line: more from the final text ({more})\nbelow: more with the previous "
-                        f"revision ({less})", transform=right.transAxes, color=TEXT_2, fontsize=8, va="bottom")
+    right.text(0, 1.03, f"above the line: more from the final text only ({more})\nbelow: more with "
+                        f"{with_more} ({less})", transform=right.transAxes, color=TEXT_2, fontsize=8, va="bottom")
     _style(right, grid_axis="both")
 
-    fig.text(0.01, 0.05, f"{len(s['docs'])} papers, no reviewer comments in either variant. Problems are counted, "
+    fig.text(0.01, 0.05, f"{len(s['docs'])} papers, no reviewer comments in either variant"
+                         + (", both see the whole final text" if full else "") + ". Problems are counted, "
                          f"not checked for correctness. Per paper: sign test p = {mcnemar_p(more, less):.2f}.",
              color=TEXT_2, fontsize=8)
     fig.text(0.01, 0.01, title, color=TEXT_2, fontsize=8)
-    fig.suptitle("Does the previous revision help the model find deficiencies? (no reviewer comments)", x=0.01,
+    fig.suptitle(("Do the changed sentences help the model find deficiencies? (full text, no reviewer comments)"
+                  if full else "Does the previous revision help the model find deficiencies? (no reviewer comments)"),
+                 x=0.01,
                  ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0, 0.08, 1, 0.97))  # room for the two footnote lines
-    fig.savefig(out / "deficiencies_nocomments.png", dpi=150)
+    fig.savefig(out / ("deficiencies_fulltext.png" if full else "deficiencies_nocomments.png"), dpi=150)
     plt.close(fig)
 
 
@@ -407,7 +415,7 @@ def main():
     for root, rows in folders:
         out = root / "plots"
         out.mkdir(exist_ok=True)
-        title = f"{root.name} · judge: {next(iter(rows.values()))['model']}"
+        title = f"{root.name} · judge: {next(iter(rows.values()))['model']}"  # folder name carries the seed
         plot_labels(rows, out, title)
         plot_per_paper(rows, out, title)
         plot_comments(rows, out, title)
@@ -417,6 +425,9 @@ def main():
             write_findings_csv(rows, out)
         if {"prev-nc", "noprev-nc"} <= {r["variant"] for r in rows.values()}:
             plot_deficiencies_nocomments(rows, out, title)
+            write_findings_csv(rows, out)
+        if {"fullprev-nc", "noprev-nc"} <= {r["variant"] for r in rows.values()}:
+            plot_deficiencies_nocomments(rows, out, title, ("fullprev-nc", "noprev-nc"))
             write_findings_csv(rows, out)
         write_csv(rows, out)
         print("wrote", out)

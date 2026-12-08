@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import gc
 import json
+import os
 import re
 
 import torch
@@ -128,6 +129,12 @@ DRAFT_RULES = """Rules:
 - "issues" lists real problems only; [] is fine. "page" is the PAGE number, or null.
 - Do not rewrite the whole document."""
 
+# full final text plus the changed sentences: only the first rule differs from DRAFT_RULES
+DRAFT_WITH_CHANGES_RULES = DRAFT_RULES.replace(
+    "- There is no previous revision: do not compare versions and do not use keep, revert or edit.",
+    "- The previous revision is given only as the changed sentences in CHANGES SINCE THE PREVIOUS REVISION\n"
+    "  (BEFORE = previous revision, AFTER = this draft). Do not use keep, revert or edit.")
+
 COMMENT_RULES_DRAFT = """- "comments" has exactly one entry per [C#] in REVIEW COMMENTS, with the same id.
 - Any status other than "not addressed" needs "evidence": a quote copied word for word from the DRAFT.
   If you cannot quote one, the status is "not addressed" and evidence is ""."""
@@ -145,6 +152,11 @@ REVISION_SYSTEM = (
 FIRST_DRAFT_SYSTEM = (
     "You are a careful document reviewer. You answer with a single JSON object. "
     "This is a first draft with no previous revision; review it on its own."
+)
+
+FULL_TEXT_WITH_CHANGES_SYSTEM = (
+    "You are a careful document reviewer. You answer with a single JSON object. "
+    "Review the current draft; the sentences changed since the previous revision are listed after it."
 )
 
 
@@ -187,19 +199,25 @@ def diffs_for_prompt(ctx: ReviewContext) -> str:
 def _prompt_for(ctx: ReviewContext, template: str | None) -> str:
     template_block = template.strip() if template else "(no template provided)"
     if ctx.draft:
-        rules = [DRAFT_RULES]
+        # ctx.changes in draft mode: full final text plus the changed sentences (opt-in, see
+        # build_context); without them the prompt is exactly the first-draft prompt
+        with_changes = bool(ctx.changes)
+        rules = [DRAFT_WITH_CHANGES_RULES if with_changes else DRAFT_RULES]
         if ctx.comments:
             rules.append(COMMENT_RULES_DRAFT)
         if ctx.images:
             rules.append(IMAGE_RULES_DRAFT)
         pages = (ctx.pair.raw or {}).get("after_pages")
+        changes_block = (f"CHANGES SINCE THE PREVIOUS REVISION:\n{diffs_for_prompt(ctx)}\n\n"
+                         if with_changes else "")
         return (
-            "You review the first draft of a document.\n\n"
+            f"You review the {'current' if with_changes else 'first'} draft of a document.\n\n"
             f"{JSON_RULES}\n\nJSON schema:\n{_schema(DRAFT_SCHEMA, ctx, DRAFT_COMMENTS, DRAFT_IMAGES)}\n\n"
             + "\n".join(rules) + "\n\n"
             f"Document id: {ctx.pair.doc_id}\n\n"
             f"TEMPLATE:\n{template_block}\n\n"
             f"DRAFT:\n{with_page_markers(pages) if pages else ctx.pair.after}\n\n"
+            f"{changes_block}"
             f"{_images_block(ctx, 'IMAGES')}"
             # comments after the (long) draft text, plus the full list of ids: with the
             # comments first, the model answered only C1 (the schema example)
@@ -237,8 +255,9 @@ def build_prompt(
     comments: str | None = None,
     images: list[ImageChange] | None = None,
     candidates: int = DEFAULT_CANDIDATES,
+    full_text_with_changes: bool = False,
 ) -> str:
-    return _prompt_for(build_context(pair, comments, images, candidates), template)
+    return _prompt_for(build_context(pair, comments, images, candidates, full_text_with_changes), template)
 
 
 def unload() -> None:
@@ -265,9 +284,87 @@ def _load(name: str | None = None):
         _model = AutoModelForImageTextToText.from_pretrained(name, dtype=torch.bfloat16, device_map="auto")
     else:
         _tokenizer = AutoTokenizer.from_pretrained(name)
-        _model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map="auto")
+        if os.environ.get("JUDGE_STREAM_LOAD") == "1":
+            _model = _stream_load(name)
+        else:
+            _model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map="auto")
     _name = name
     return _tokenizer, _model
+
+
+EXPERT_RE = re.compile(r"^(?P<prefix>.*\.mlp\.experts)\.(?P<expert>\d+)\.(?P<proj>gate_proj|up_proj|down_proj)\.weight$")
+
+
+def _stream_load(name: str):
+    """Opt-in (JUDGE_STREAM_LOAD=1), text-only models: build the model on the GPU and
+    copy the weights in one tensor at a time, so they never sit in CPU RAM. The
+    normal load peaks at about the weight size in RAM, which caps the container
+    (32 GB) at ~12B models; this peaks at a few GB, so a 14B model fits."""
+    from huggingface_hub import snapshot_download
+    from safetensors import safe_open
+
+    path = name if os.path.isdir(name) else snapshot_download(
+        name, allow_patterns=["*.json", "*.safetensors", "*.model", "*.txt"])
+    config = AutoConfig.from_pretrained(name)
+    with torch.device("cuda:0"):
+        model = AutoModelForCausalLM.from_config(config, dtype=torch.bfloat16)
+    # Buffers that are not in the checkpoint (rotary tables) must match a normal load to
+    # the last bit: computed on the GPU they differ by ~1e-7, which shifts the logits.
+    # A normal load computes them on the CPU, so take them from a 1-layer CPU copy.
+    import copy
+    small = copy.deepcopy(config)
+    small.num_hidden_layers = 1
+    if isinstance(getattr(small, "layer_types", None), list):
+        small.layer_types = small.layer_types[:1]
+    cpu_buffers = dict(AutoModelForCausalLM.from_config(small, dtype=torch.bfloat16).named_buffers())
+    for bname, buf in model.named_buffers():
+        if bname in cpu_buffers and cpu_buffers[bname].shape == buf.shape:
+            buf.copy_(cpu_buffers[bname])
+    del cpu_buffers
+    gc.collect()
+    params = model.state_dict()
+    seen = set()
+    expert_parts = {}  # fused expert tensor -> number of per-expert pieces copied into it
+    for f in sorted(os.listdir(path)):
+        if not f.endswith(".safetensors"):
+            continue
+        with safe_open(os.path.join(path, f), framework="pt", device="cuda:0") as fh:
+            for key in fh.keys():
+                if key in params:
+                    params[key].copy_(fh.get_tensor(key))
+                    seen.add(key)
+                    continue
+                # Mixture-of-experts checkpoints (Qwen3-MoE, ...) store each expert separately;
+                # transformers 5 fuses them per layer, as its own loader does (qwen2_moe rule):
+                # gate_up_proj[e] = [gate_proj; up_proj], down_proj[e] = down_proj
+                m = EXPERT_RE.match(key)
+                fused = m and f"{m['prefix']}.{'down_proj' if m['proj'] == 'down_proj' else 'gate_up_proj'}"
+                if not fused or fused not in params:
+                    raise RuntimeError(f"stream load: checkpoint tensor {key!r} not in the model; "
+                                       "load this model without JUDGE_STREAM_LOAD")
+                target = params[fused][int(m["expert"])]
+                half = target.shape[0] // 2
+                part = {"gate_proj": target[:half], "up_proj": target[half:], "down_proj": target}[m["proj"]]
+                part.copy_(fh.get_tensor(key))
+                expert_parts[fused] = expert_parts.get(fused, 0) + 1
+    for fused, n in expert_parts.items():
+        need = params[fused].shape[0] * (1 if fused.endswith("down_proj") else 2)
+        if n != need:
+            raise RuntimeError(f"stream load: {fused} got {n} expert pieces, expected {need}")
+        seen.add(fused)
+    missing = set(params) - seen
+    if getattr(config, "tie_word_embeddings", False):
+        missing.discard("lm_head.weight")
+        model.tie_weights()
+    if missing:
+        raise RuntimeError(f"stream load: {len(missing)} weights missing from the checkpoint, "
+                           f"e.g. {sorted(missing)[:3]}")
+    try:  # stop tokens etc., which from_pretrained would read too
+        from transformers import GenerationConfig
+        model.generation_config = GenerationConfig.from_pretrained(name)
+    except OSError:
+        pass
+    return model.eval()
 
 
 THINK_RE = re.compile(r"<think>.*?</think>", re.S)
@@ -445,12 +542,18 @@ def review_pair(
     model: str | None = None,
     candidates: int = DEFAULT_CANDIDATES,
     verify: bool = True,
+    full_text_with_changes: bool = False,
 ) -> str:
     """verify: with comments and suggested changes, check each comment in its
-    own short call (see _verify_comments)."""
-    ctx = build_context(pair, comments, images, candidates)
+    own short call (see _verify_comments).
+    full_text_with_changes: review the whole final text (draft task) with the changed
+    sentences listed as extra information."""
+    ctx = build_context(pair, comments, images, candidates, full_text_with_changes)
     prompt = _prompt_for(ctx, template)
-    system = FIRST_DRAFT_SYSTEM if ctx.draft else REVISION_SYSTEM
+    if ctx.draft:
+        system = FULL_TEXT_WITH_CHANGES_SYSTEM if ctx.changes else FIRST_DRAFT_SYSTEM
+    else:
+        system = REVISION_SYSTEM
     raw = call_model(prompt, system=system, model_name=model)
     data = parse_json(raw)
     if data is None:  # one retry with a reminder

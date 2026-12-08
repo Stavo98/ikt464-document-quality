@@ -31,7 +31,6 @@ CHANGE = re.compile(r"^### Change (\d+) — (.+)$", re.M)
 ITEM = re.compile(r"^\d+\. \*\*.+?:\*\* .*\n((?:   - .*(?:\n|$))*)", re.M)
 FIELD = re.compile(r"^   - \*\*(Status|Where|Suggested changes):\*\* (.+)$", re.M)
 MODEL = re.compile(r"^- \*\*Judge model:\*\* (.+)$", re.M)
-# a failed check: "**Check:** ..." (older reports also used a ⚠ marker)
 CHECK = re.compile(r"\*\*Check:\*\*\s*(.+)|^- ⚠ (?!\*\*Check)(.+)$", re.M)
 
 # Each check line is a deterministic rule in review_render.py that failed.
@@ -51,8 +50,8 @@ POSITIVE = ("fixed", "partially implemented", "made worse")
 # reviews without the previous revision (draft mode) use these statuses; map them
 # onto the revision statuses the answer keys use
 DRAFT_STATUS = {"addressed": "fixed", "partially addressed": "partially implemented", "not addressed": "ignored"}
-VARIANT_ORDER = ["comments", "nocomments", "prev", "noprev", "prev-nc", "noprev-nc"]
-DEFICIENCY_PAIRS = (("prev", "noprev"), ("prev-nc", "noprev-nc"))  # (with diff, final text only)
+VARIANT_ORDER = ["comments", "nocomments", "prev", "noprev", "prev-nc", "noprev-nc", "fullprev-nc"]
+DEFICIENCY_PAIRS = (("prev", "noprev"), ("prev-nc", "noprev-nc"), ("fullprev-nc", "noprev-nc"))  # (with diff, final text only)
 COMMENT_VARIANTS = ("comments", "prev", "noprev")  # variants where the judge saw reviewer comments
 REVIEW_GLOB = "*/*_review.md"  # *_pdf_review.md (run_pdf) and *_review.md (run_judge)
 MAX_ROWS = 0                   # 0 = show all rows; set with --max-rows N
@@ -236,8 +235,18 @@ def label_share(rows: dict, variant: str) -> tuple[Counter, int]:
     return c, sum(c.values())
 
 
+def comments_setup(root: Path) -> str:
+    """Which comments the run used; shuffled control runs name their seed."""
+    sources = root / "comment_sources.json"
+    if sources.exists():
+        seed = json.loads(sources.read_text(encoding="utf-8")).get("seed")
+        return f"shuffled comments from other papers (control), seed {seed}"
+    return "real reviewer comments"
+
+
 def detail(root: Path, rows: dict) -> str:
-    out = [f"# Tally of {root.name}", "", f"Judge model: {next(iter(rows.values()))['model']}", ""]
+    out = [f"# Tally of {root.name}", "", f"Judge model: {next(iter(rows.values()))['model']}", "",
+           f"Comments: {comments_setup(root)}", ""]
 
     out += ["## Change labels per run", ""]
     body = []
@@ -275,6 +284,8 @@ def detail(root: Path, rows: dict) -> str:
         out += deficiency_section(rows)
     if "prev-nc" in present and "noprev-nc" in present:
         out += deficiency_nocomments_section(rows)
+    if "fullprev-nc" in present and "noprev-nc" in present:
+        out += deficiency_nocomments_section(rows, ("fullprev-nc", "noprev-nc"))
 
     s = score(rows)
     scores = {v: score(rows, v) for v in COMMENT_VARIANTS if v in present}
@@ -436,11 +447,15 @@ def deficiency_section(rows: dict) -> list[str]:
     return out
 
 
-def deficiency_nocomments_section(rows: dict) -> list[str]:
-    """Deficiency test: no reviewer comments, so every problem listed is the model's own."""
-    s = deficiencies(rows, ("prev-nc", "noprev-nc"))
+def deficiency_nocomments_section(rows: dict, pair: tuple[str, str] = ("prev-nc", "noprev-nc")) -> list[str]:
+    """Deficiency test: no reviewer comments, so every problem listed is the model's own.
+    pair ("fullprev-nc", "noprev-nc"): full-text test, both variants see the whole final text."""
+    full = pair[0] == "fullprev-nc"
+    with_col = "full text + changed sentences" if full else "with previous revision"
+    s = deficiencies(rows, pair)
     p, n, k = s["prev"], s["noprev"], len(s["docs"])
-    out = ["## Deficiencies found without reviewer comments: previous revision vs final text only", "",
+    out = [("## Full-text test without reviewer comments: with vs without the changed sentences" if full else
+            "## Deficiencies found without reviewer comments: previous revision vs final text only"), "",
            f"Over the {k} documents with a valid reply in both variants. Neither variant saw reviewer comments, "
            "so every problem listed is raised by the model itself.", ""]
     body = [[sec, p["all"][sec], n["all"][sec]] for sec in FINDING_SECTIONS]
@@ -449,17 +464,19 @@ def deficiency_nocomments_section(rows: dict) -> list[str]:
     body.append(["per document (mean)", f"{tp / max(1, k):.1f}", f"{tn / max(1, k):.1f}"])
     body.append(["documents with no problem listed", sum(a == 0 for _, a, _ in s["own_per_doc"]),
                  sum(b == 0 for _, _, b in s["own_per_doc"])])
-    out += [table(["problems raised by the model", "with previous revision", "final text only"], body), ""]
+    out += [table(["problems raised by the model", with_col, "final text only"], body), ""]
     more = sum(b > a for _, a, b in s["own_per_doc"])
     less = sum(b < a for _, a, b in s["own_per_doc"])
-    out += [f"Per document: more problems from the final text in **{more}**, more with the previous revision "
+    out += [f"Per document: more problems from the final text only in **{more}**, more {with_col} "
             f"in **{less}**, tie in {k - more - less} (sign test p = {mcnemar_p(more, less):.4f}).", "",
             "### Definitions", "",
             "- **Problem raised by the model:** an entry in the review's Writing errors, Meaning changes, Flow, "
             "Template and layout or Other notes section. There is no answer key for these, so they are counted, "
             "not checked for correctness.",
-            "- With the previous revision the model reviews only the changed sentences; from the final text "
-            "only, it reviews the whole paper.", ""]
+            ("- Both variants review the whole final text with the same task; one also gets the sentences "
+             "that changed since the previous revision (before and after)." if full else
+             "- With the previous revision the model reviews only the changed sentences; from the final text "
+             "only, it reviews the whole paper."), ""]
     return out
 
 

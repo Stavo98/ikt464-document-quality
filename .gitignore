@@ -3,3 +3,4 @@ venv/
 
 __pycache__/
 hypothesis_test/runs
+hypothesis_test/report_figures

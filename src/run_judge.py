@@ -9,7 +9,7 @@ saved as an answer key, so hypothesis_test/tally.py can score the run:
 
 Control run: --shuffle-comments gives every document the review requests of a
 different document (fixed by --seed). The output folder name always gets
-"_random", and the answer key expects "ignored" for every comment, since none
+"_random" and "_seed<N>", and the answer key expects "ignored" for every comment, since none
 of them belongs to the document.
 
 Previous-revision test: --variants "prev noprev" reviews each document with its
@@ -21,6 +21,12 @@ suggested changes and the per-comment check need a diff, so "noprev" cannot use 
 Deficiency test: --variants "prev-nc noprev-nc" is the same pair without reviewer
 comments, so every problem in the review is the model's own. The output folder
 name always gets "prev-vs-noprev_nocomments".
+
+Full-text test: --variants "fullprev-nc noprev-nc" gives BOTH variants the whole final
+text and the same task (review the draft, list problems), without reviewer comments;
+"fullprev-nc" also gets the changed sentences (before and after), so access to the
+previous revision is the only difference. The output folder name always gets
+"fullprev-vs-noprev_nocomments".
 """
 
 from __future__ import annotations
@@ -55,16 +61,19 @@ VARIANTS = {
     "noprev": {"comments": True, "previous": False},  # previous-revision test: final text only
     "prev-nc": {"comments": False, "previous": True},     # deficiency test: no comments, with the diff
     "noprev-nc": {"comments": False, "previous": False},  # deficiency test: no comments, final text only
+    # full-text test: whole final text + the changed sentences, same task as noprev-nc
+    "fullprev-nc": {"comments": False, "previous": True, "full": True},
 }
 
 
 def _header(doc_id: str, model: str, comments: str, candidates: int = 0, verify: bool = False,
-            previous: bool = True) -> str:
+            previous: bool = True, full: bool = False) -> str:
     generated = datetime.now(ZoneInfo("Europe/Oslo")).strftime("%Y-%m-%d %H:%M")
     return (
         f"# Review of {doc_id}\n\n"
         f"- **Document:** {doc_id}\n"
-        f"- **Previous revision:** {'shown (diff)' if previous else 'not shown (final text only)'}\n"
+        f"- **Previous revision:** "
+        f"{'changed sentences shown, with the full final text' if full else 'shown (diff)' if previous else 'not shown (final text only)'}\n"
         f"- **Comments:** {comments}\n"
         f"- **Suggested changes per comment:** {candidates if candidates else 'off'}\n"
         f"- **Per-comment check:** {'on' if verify else 'off'}\n"
@@ -131,11 +140,14 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
             given = comments if VARIANTS[variant]["comments"] else None
             # noprev: no previous revision, so judge reviews the final text alone (draft mode)
             doc = pair if VARIANTS[variant]["previous"] else replace(pair, before="")
+            full = VARIANTS[variant].get("full", False)  # fullprev-nc: whole final text + changed sentences
             if args.print_prompt:
-                review = build_prompt(doc, template=template, comments=given, candidates=args.candidates)
+                review = build_prompt(doc, template=template, comments=given, candidates=args.candidates,
+                                      full_text_with_changes=full)
             else:
                 review = review_pair(doc, template=template, comments=given, model=args.model,
-                                     candidates=args.candidates, verify=not args.no_verify)
+                                     candidates=args.candidates, verify=not args.no_verify,
+                                     full_text_with_changes=full)
             folder.mkdir(parents=True, exist_ok=True)
             if given:
                 (folder / f"{pair.doc_id}_comments.md").write_text(given, encoding="utf-8")
@@ -145,10 +157,10 @@ def run_hypothesis(args, template: str | None, out: Path) -> None:
                          f"({source[pair.doc_id]}, shuffled control, seed {args.seed})")
             elif given:
                 label = f"{len(requests)} review requests from Re3-Sci"
-            uses_diff = VARIANTS[variant]["previous"]  # suggestions and the check need a diff
+            uses_diff = VARIANTS[variant]["previous"] and not full  # suggestions and the check need the revision task
             header = _header(pair.doc_id, args.model, label, args.candidates if given and uses_diff else 0,
                              bool(given and uses_diff and args.candidates and not args.no_verify),
-                             previous=uses_diff)
+                             previous=uses_diff, full=full)
             path.write_text(header + review, encoding="utf-8")
             print("wrote", path, flush=True)
 
@@ -174,7 +186,7 @@ def main() -> None:
                         help="Re3 only: review each annotated document with and without its review "
                              "requests, and save the answer key")
     parser.add_argument("--variants", default="comments nocomments",
-                        help="with --hypothesis: any of comments, nocomments, prev, noprev, prev-nc, noprev-nc")
+                        help="with --hypothesis: any of comments, nocomments, prev, noprev, prev-nc, noprev-nc, fullprev-nc")
     parser.add_argument("--intent-hint", action="store_true",
                         help="include Re3's edit intent as a hint in the prompt (off by default)")
     parser.add_argument("--overwrite", action="store_true", help="redo reviews that already exist")
@@ -195,10 +207,15 @@ def main() -> None:
             parser.error("--shuffle-comments needs --hypothesis")
         if "random" not in out.name:
             out = out.with_name(out.name + "_random")  # never mistaken for a run with the real comments
+        if f"seed{args.seed}" not in out.name:
+            out = out.with_name(out.name + f"_seed{args.seed}")  # runs with different seeds sort apart
         print("shuffled control run -> output folder", out, flush=True)
     if "noprev" in args.variants.split() and "prev-vs-noprev" not in out.name:
         out = out.with_name(out.name + "_prev-vs-noprev_withcomments")  # the folder name says which test it is
         print("previous-revision test -> output folder", out, flush=True)
+    if "fullprev-nc" in args.variants.split() and "fullprev-vs-noprev" not in out.name:
+        out = out.with_name(out.name + "_fullprev-vs-noprev_nocomments")  # checked first: has "nocomments"
+        print("full-text test (no comments) -> output folder", out, flush=True)
     if "noprev-nc" in args.variants.split() and not any(w in out.name for w in ("nocomments", "deficiencies")):
         out = out.with_name(out.name + "_prev-vs-noprev_nocomments")
         print("deficiency test (no comments) -> output folder", out, flush=True)
