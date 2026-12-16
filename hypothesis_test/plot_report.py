@@ -132,7 +132,7 @@ STYLE = {  # condition -> (colour, marker, legend label); None = real comments, 
     # previous-revision test (its own figures): slots 1-2 again, with their own legend
     "prev": (SERIES[0], "o", "with previous revision"),
     # full-text test: same slot as "prev" (it is the variant that gets the previous revision)
-    "fullprev": (SERIES[0], "o", "full text + changed sentences"),
+    "fullprev": (SERIES[0], "o", "final text + changed sentences"),
     "noprev": (SERIES[1], "s", "final text only"),
 }
 TIE = "#b5b4ae"  # neutral grey: "same number", not a series
@@ -365,7 +365,7 @@ def fullprev_figures(full: dict, xlim: tuple):
         if any(m not in full for _, m in models):
             print(f"skip {stem}: no full-text run for", ", ".join(m for _, m in models if m not in full))
             continue
-        prev_mean_figure(OUT / f"{stem}_A", f"Problems raised per paper, full text: {group}",
+        prev_mean_figure(OUT / f"{stem}_A", f"Problems raised per paper: {group}",
                          [(label, full[m]) for label, m in models], xlim, with_key="fullprev")
         table += [{"figure": stem, "model": label, **full[m]} for label, m in models]
     if table:

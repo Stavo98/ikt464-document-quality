@@ -1,3 +1,13 @@
-datasets>=2.16.0
-transformers>=4.40.0
-python-dotenv>=1.0.0
+# Default install (CPU, or CUDA on Linux). For AMD GPUs use requirements_rocm.txt instead.
+torch>=2.14
+torchvision>=0.29
+transformers>=5.19
+accelerate>=1.15
+safetensors>=0.8
+huggingface_hub>=1.33
+numpy>=2.5
+pillow>=12.3
+pypdf>=6.19
+matplotlib>=3.11
+anthropic>=2.18
+datasets>=2.16.0  # only for the IteraTeR dataset loader
