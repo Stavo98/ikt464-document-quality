@@ -1,4 +1,4 @@
-# QA agent: LLM review of scientific paper revisions
+# AI Document Quality: LLM review of scientific paper revisions
 
 A local LLM reviews a revision of a scientific paper and reports what is wrong with it. The
 reviewer is tested on the 42 annotated papers of [Re3-Sci](dataset/Re3-Sci_v1) with two
