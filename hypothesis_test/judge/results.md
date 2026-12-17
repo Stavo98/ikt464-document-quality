@@ -2,9 +2,9 @@
 
 Judge: claude-opus-5, effort medium. 2413 of 2413 problems labelled.
 
-Concrete = located and names a specific, checkable defect (see RUBRIC in judge_concreteness.py). Concrete and true = also present in the text as given. Per paper: papers with a valid reply in both versions; p = sign test over those papers.
+Concrete = located and names a specific, checkable defect. Concrete and true = also present in the text as given. Per paper: papers with a valid reply in both versions; p = sign test over those papers.
 
-Labels per judging model: claude-opus-5 2413 (a fallback model answers when the judge declines a request).
+Labels per judging model: claude-opus-5 2413.
 
 ## All problems
 

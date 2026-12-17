@@ -14,7 +14,7 @@ Everything is written to hypothesis_test/judge/:
   labels.jsonl      the judge's labels, one line per problem (appended as it goes)
   usage.csv         tokens and cost per API call
   human_sample.csv  problems for you to label (fill in the empty columns)
-  results.md/.csv   per model and version; agreement with your labels once they are filled in
+  results.md/.csv/.pdf  per model and version; agreement with your labels once they are filled in
 
 Blinding: the judge only sees the paper's final text (as the reviewed models saw it) and the
 problems, shuffled with a fixed seed across all models and both versions. Problems whose text
@@ -371,6 +371,126 @@ def yn(x: str) -> str | None:
     return {"y": "yes", "yes": "yes", "true": "yes", "n": "no", "no": "no", "false": "no"}.get(x)
 
 
+def write_pdf(lines: list[str], path: Path) -> None:
+    """The Markdown of results.md as a PDF (A4 portrait), drawn with matplotlib: headings,
+    paragraphs, bullet points and tables, with table headers repeated after a page break.
+    A table wider than the page gets a smaller font, just enough to fit."""
+    import textwrap
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    from matplotlib.lines import Line2D
+
+    W, H, M = 8.27, 11.69, 0.6          # A4 portrait and margin, inches
+    FS = 8                              # body font size, points
+    LH, CW = FS * 1.55 / 72, FS * 0.58 / 72   # line height and average character width, inches
+    INK, RULE = "#1a1a1a", "#9a9a9a"
+
+    blocks, i = [], 0
+    while i < len(lines):
+        s = lines[i]
+        if s.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip().replace("**", "") for c in lines[i].strip().strip("|").split("|")]
+                if not all(set(c) <= set("-: ") for c in cells):
+                    rows.append(cells)
+                i += 1
+            blocks.append(("table", rows))
+            continue
+        if s.startswith("#"):
+            blocks.append(("h", len(s) - len(s.lstrip("#")), s.lstrip("#").strip()))
+        elif s.strip():
+            blocks.append(("p", s.replace("**", "")))
+        i += 1
+
+    with PdfPages(path) as pdf:
+        st = {"fig": None, "y": H}
+
+        def page():
+            if st["fig"] is not None:
+                pdf.savefig(st["fig"])
+                plt.close(st["fig"])
+            st["fig"], st["y"] = plt.figure(figsize=(W, H)), M
+
+        def room(h):
+            if st["y"] + h > H - M:
+                page()
+
+        def text(x, s, size=FS, weight="normal", ha="left"):
+            st["fig"].text(x / W, 1 - st["y"] / H, s, fontsize=size, fontweight=weight, ha=ha, va="top",
+                           color=INK)
+
+        def rule(x0, x1, colour=RULE):
+            yy = 1 - st["y"] / H
+            st["fig"].add_artist(Line2D([x0 / W, x1 / W], [yy, yy], color=colour, linewidth=0.6))
+
+        page()
+        for k, b in enumerate(blocks):
+            if b[0] == "h":
+                size = 14 if b[1] == 1 else 11
+                nxt = blocks[k + 1] if k + 1 < len(blocks) else None
+                table_h = (len(nxt[1]) + 2) * LH + 0.2 if nxt and nxt[0] == "table" else 0
+                # keep a heading with its whole table when the table fits on one page
+                room(size / 72 * 1.8 + (table_h if table_h < H - 2 * M - 0.5 else 6 * LH))
+                st["y"] += 0.1 if st["y"] > M else 0
+                for ln in textwrap.wrap(b[2], int((W - 2 * M) / (size * 0.66 / 72))):   # bold is wider
+                    text(M, ln, size, "bold")
+                    st["y"] += size / 72 * 1.35
+                st["y"] += size / 72 * 0.45
+            elif b[0] == "p":
+                bullet = b[1].startswith("- ")
+                body = b[1][2:] if bullet else b[1]
+                wrapped = textwrap.wrap(body, int((W - 2 * M - (0.2 if bullet else 0)) / CW)) or [""]
+                room(len(wrapped) * LH)
+                for j, ln in enumerate(wrapped):
+                    if bullet and j == 0:
+                        text(M, "•")
+                    text(M + (0.2 if bullet else 0), ln)
+                    st["y"] += LH
+                st["y"] += LH * (0.2 if bullet else 0.6)
+            else:
+                head, body = b[1][0], b[1][1:]
+                head = [textwrap.wrap(h, 10) or [""] for h in head]
+                ncol = len(head)
+                numeric = [all(re.fullmatch(r"[\d.,%<>= -]*", r[c]) for r in body) for c in range(ncol)]
+                widths = [max(max((len(r[c]) for r in body), default=0), max(len(h) for h in head[c])) * CW + 0.14
+                          for c in range(ncol)]
+                scale = min(1.0, (W - 2 * M) / sum(widths))   # font, line height and widths shrink together
+                widths = [w * scale for w in widths]
+                tfs, tlh, pad = FS * scale, LH * scale, 0.07 * scale
+                xs = [M + sum(widths[:c]) for c in range(ncol)]
+                right = M + sum(widths)
+                hh = max(len(h) for h in head) * tlh
+
+                def header():
+                    for c in range(ncol):
+                        for j, ln in enumerate(head[c]):
+                            st["y"] += j * tlh
+                            text(xs[c] + widths[c] - pad if numeric[c] else xs[c], ln, tfs, "bold",
+                                 "right" if numeric[c] else "left")
+                            st["y"] -= j * tlh
+                    st["y"] += hh + 0.04
+                    rule(M, right, INK)
+                    st["y"] += 0.05
+
+                room(hh + 3 * tlh)
+                header()
+                for r in body:
+                    if st["y"] + tlh > H - M:
+                        page()
+                        header()
+                    for c in range(ncol):
+                        text(xs[c] + widths[c] - pad if numeric[c] else xs[c], r[c], tfs, "normal",
+                             "right" if numeric[c] else "left")
+                    st["y"] += tlh
+                rule(M, right)
+                st["y"] += LH
+        pdf.savefig(st["fig"])
+        plt.close(st["fig"])
+
+
 def analyze(args) -> None:
     labels = {}
     for line in (OUT / "labels.jsonl").read_text(encoding="utf-8").splitlines():
@@ -383,13 +503,13 @@ def analyze(args) -> None:
     out = ["# Concreteness of the problems raised (full-text test, blinded LLM judge)", "",
            f"Judge: {MODEL}, effort {EFFORT}. {len(labels)} of {len(key)} problems labelled"
            + (f" ({missing} missing)." if missing else "."), "",
-           "Concrete = located and names a specific, checkable defect (see RUBRIC in judge_concreteness.py). "
+           "Concrete = located and names a specific, checkable defect. "
            "Concrete and true = also present in the text as given. Per paper: papers with a valid reply in both "
            "versions; p = sign test over those papers.", ""]
     rows_csv = []
     served = Counter(lab.get("served_by", lab["judge"]) for lab in labels.values())
     out += ["Labels per judging model: " + ", ".join(f"{m} {n}" for m, n in served.most_common())
-            + " (a fallback model answers when the judge declines a request).", ""]
+            + ".", ""]
     for subset, keep in (("all problems", lambda k, lab: True),
                          ("without problems that may reveal the version", lambda k, lab: k["may_reveal"] == "0"),
                          # by the model that answered: a fallback can be the judge model itself
@@ -462,12 +582,13 @@ def analyze(args) -> None:
                            if kp is not None else f"- **{name}:** no labels")
             out.append("")
     (OUT / "results.md").write_text("\n".join(out), encoding="utf-8")
+    write_pdf(out, OUT / "results.pdf")
     with open(OUT / "results.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows_csv[0]))
         w.writeheader()
         w.writerows(rows_csv)
     print("\n".join(out))
-    print("wrote", OUT / "results.md", "and", OUT / "results.csv")
+    print("wrote", OUT / "results.md", OUT / "results.pdf", "and", OUT / "results.csv")
 
 
 def main() -> None:
